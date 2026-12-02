@@ -18,6 +18,10 @@
   if (!window.__flowMusicInjected) {
     window.__flowMusicInjected = true;
     try {
+      // flowmusic-inpage.js is already declared in manifest.json as a MAIN-world
+      // content script (document_start) and provides identical hooks safely.
+      // Skip the dangerous textContent script-injection fallback when it already ran.
+      if (window.__flowMusicInPageEngineLoaded) return;
       const script = document.createElement('script');
       script.textContent = `
         (() => {
