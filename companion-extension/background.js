@@ -602,14 +602,10 @@ async function scrapeProductViaBrowser(rawUrl) {
 
   console.log('[HosiFlow Companion] 🛒 Bắt đầu bóc tách DOM sản phẩm:', rawUrl);
 
-  // 1. Kiểm tra xem người dùng có đang mở sẵn tab này trên Chrome không
+  // 1. Kiểm tra xem người dùng có đang mở sẵn ĐÚNG tab sản phẩm này trên Chrome không
   const allTabs = await chrome.tabs.query({});
   let targetTab = allTabs.find(
-    (t) =>
-      t.url &&
-      (t.url === rawUrl ||
-        (rawUrl.includes('shopee.vn') && t.url.includes('shopee.vn')) ||
-        (rawUrl.includes('tiktok.com') && t.url.includes('tiktok.com')))
+    (t) => t.url && t.url.split('?')[0] === rawUrl.split('?')[0]
   );
 
   let createdTabId = null;
@@ -678,8 +674,10 @@ async function scrapeProductViaBrowser(rawUrl) {
               rawImgs.push(clean);
             }
           } else if (isTikTok && (s.includes('ibyteimg.com') || s.includes('tiktokcdn'))) {
-            if (!s.includes('avatar') && !s.includes('icon')) {
-              rawImgs.push(s);
+            if (!s.includes('avatar') && !s.includes('icon') && !s.includes('logo')) {
+              // Nâng kích thước ảnh TikTok Shop nếu bị resize thumbnail nhỏ (vd :260:260 -> :800:800)
+              const highRes = s.replace(/resize-webp:\d+:\d+/i, 'resize-webp:800:800');
+              rawImgs.push(highRes);
             }
           }
         });
