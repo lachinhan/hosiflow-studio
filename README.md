@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v0.1.6-8b5cf6?style=for-the-badge&logo=rocket" alt="Version v0.1.6" />
+  <img src="https://img.shields.io/badge/Version-v0.1.7-8b5cf6?style=for-the-badge&logo=rocket" alt="Version v0.1.7" />
   <img src="https://img.shields.io/badge/Companion-v1.6.1-06b6d4?style=for-the-badge&logo=googlechrome" alt="Companion v1.6.1" />
   <img src="https://img.shields.io/badge/Zero%20API%20Cost-100%25%20Free-10b981?style=for-the-badge" alt="Zero API Cost" />
   <img src="https://img.shields.io/badge/Engine-Native%20Rust%20%26%20FFmpeg%207.1-f59e0b?style=for-the-badge" alt="Native Engine" />
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="#-có-gì-mới-trong-bản-v016">Có Gì Mới v0.1.6</a> •
+  <a href="#-có-gì-mới-trong-bản-v017">Có Gì Mới v0.1.7</a> •
   <a href="#-tính-năng-cốt-lõi">Tính Năng Cốt Lõi</a> •
   <a href="#-hướng-dẫn-làm-video-affiliate-shopee--tiktok-shop-3-bước">Video Affiliate</a> •
   <a href="#-hướng-dẫn-làm-mv-ca-nhạc-hoàn-chỉnh">Làm MV Ca Nhạc</a> •
@@ -53,6 +53,20 @@ Khác với các công cụ web rời rạc hay các phần mềm bắt buộc p
 * **Tận Dụng Phiên Đăng Nhập Sẵn Có:** Tự động điều khiển và thực thi trực tiếp trên phiên làm việc Muse.ai và FlowMusic.app sẵn có của bạn trên trình duyệt Chrome thông qua tiện ích mở rộng HosiFlow Companion.
 * **Sáng Tạo Không Giới Hạn:** Tận dụng triệt để tài nguyên có sẵn để viết kịch bản, tạo ảnh khung đầu, sinh video, tạo nhạc nền và dựng phim liên tục.
 * **Bảo Mật Cục Bộ 100%:** Toàn bộ kịch bản, ảnh nhân vật, video và file âm thanh được xử lý và lưu trữ ngay trên ổ cứng máy tính của bạn qua cổng kết nối nội bộ `127.0.0.1:4826`, không qua bất kỳ máy chủ trung gian nào.
+
+---
+
+## 🚀 Có Gì Mới Trong Bản v0.1.7?
+
+* 🎬 **5 Mẫu Kịch Bản Affiliate Thực Chiến & Kho Tự Nhập Kịch Bản:**
+  * Nạp sẵn 5 bộ khung viral: *Unboxing (Đập hộp)*, *Sốc vì rẻ (Flash Sale)*, *Vấn đề $\rightarrow$ Giải pháp*, *Review chân thật*, *Phân xưởng / Trợ giá* kèm chỉ dẫn Giọng đọc & Nhịp thoại livestream.
+  * Cho phép dán văn bản kịch bản thô để tự phân tích và lưu mẫu dùng lâu dài, tự động điền `{tên sản phẩm}`, `{giá làm tròn}`, `{X}%` (tự ẩn nếu không có giảm giá), `{vấn đề}`, `{thành phần}`, `{lợi ích}`, `{cách dùng}`.
+* 🎞️ **Tách Luồng Video Chính & Video Phụ B-Roll Khỏi Timeline:**
+  * Khi bung kịch bản Affiliate, **Video Phụ (TVC / B-roll)** tự động gắn cờ `B-roll (Tách)` để không bị gộp nhầm vào Timeline chính khi xuất MP4 (có nút chuyển 1-click sang `Timeline Chính` và nút tải riêng từng clip).
+  * Tự động sinh kèm **Node Ghi Chú Edit CapCut** hướng dẫn ghép nối.
+* 👕 **Nâng Cấp Node Ảnh Mẫu Tham Chiếu (Chống Trùng Lặp Nền Tảng):**
+  * Tích hợp tùy chọn **Trang phục**: *Mặc định*, *Random đổi màu áo*, *Công nhân / Phân xưởng*, *Áo dài Tết đỏ họa tiết vàng* cùng chế độ giữ nguyên chất lượng, ánh sáng, chiều sâu ảnh mẫu.
+  * Hỗ trợ nối **nhiều node Prompt vào cùng 1 cổng `prompt-in`** không bị mất chữ.
 
 ---
 
@@ -267,6 +281,12 @@ Bạn có thể tải trực tiếp ngay trên trang GitHub này:
 ---
 
 ## 📋 Lịch Sử Phiên Bản (Changelog)
+
+### v0.1.7 (02/12/2026)
+* **5 Mẫu Kịch Bản Affiliate Thực Chiến + Kho Tự Nhập:** Tích hợp *Unboxing, Sốc vì rẻ, Vấn đề $\rightarrow$ Giải pháp, Review, Phân xưởng* và hộp thoại dán văn bản kịch bản riêng có biến động thông minh.
+* **Tách Riêng Video Phụ B-Roll Khỏi Timeline:** Video phụ TVC/B-roll không tự gộp vào Timeline xuất MP4, hỗ trợ tải riêng từng clip về dựng CapCut và nút chuyển 1-click.
+* **Nâng Cấp Node Ảnh Mẫu Tham Chiếu:** Thêm tùy chọn trang phục chống trùng lặp (*Random đổi màu áo, Công nhân/Phân xưởng, Áo dài Tết*) và giữ nguyên độ nét/chiều sâu ảnh mẫu.
+* **Hỗ Trợ Ghép Nhiều Prompt:** Cho phép nối nhiều node Prompt vào cùng 1 cổng `prompt-in`.
 
 ### v0.1.6 (02/12/2026)
 * **Node Ảnh Mẫu Tham Chiếu (`ReferenceImageNode`):** Cho phép tải ảnh mẫu từ máy tính (chọn file, kéo thả, `Ctrl+V`) để yêu cầu Muse tạo lại ảnh giống mẫu với 3 chế độ bố cục và ghi chú chỉnh sửa.

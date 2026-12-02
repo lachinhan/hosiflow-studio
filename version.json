@@ -1,13 +1,14 @@
 {
-  "version": "0.1.6",
+  "version": "0.1.7",
   "name": "HosiFlow Studio",
   "releaseDate": "2026-12-02",
-  "description": "Bản cập nhật v0.1.6: Bổ sung Node Ảnh Mẫu Tham Chiếu (ReferenceImageNode) tải ảnh từ máy tính để Muse tạo lại ảnh giống mẫu với 3 chế độ bố cục, đồng thời khắc phục triệt để việc gửi ảnh sản phẩm Shopee/TikTok Shop kèm ảnh nhân vật sang Muse.",
+  "description": "Bản cập nhật v0.1.7: Hệ thống Kho Mẫu Kịch Bản Affiliate Thực Chiến (5 mẫu chuẩn + tự dán kịch bản), tách luồng Video Chính & Video Phụ B-Roll khỏi Timeline, và nâng cấp Node Ảnh Mẫu chống trùng lặp nền tảng.",
   "changelog": [
-    "Thêm Node Ảnh Mẫu Tham Chiếu (ReferenceImageNode): Hỗ trợ click chọn file, kéo thả hoặc Ctrl+V dán ảnh từ máy tính lên Canvas",
-    "Tích hợp 3 chế độ tạo lại giống ảnh mẫu: Giống mẫu đổi nhẹ bố cục, Giữ style & chủ thể đổi bố cục mới, Bám sát tối đa ảnh mẫu kèm ô ghi chú chỉnh sửa",
-    "Khắc phục lỗi không gửi ảnh sản phẩm từ ProductAffiliateNode sang Muse khi nối chung với Character Vault",
-    "Nâng cấp HosiFlow Companion lên v1.6.1: Bổ sung cơ chế tải ảnh CDN Shopee/TikTok qua background worker chống lỗi CORS khi đính kèm lên Muse.ai"
+    "Nạp sẵn 5 mẫu kịch bản Affiliate thực chiến (Unboxing, Sốc vì rẻ, Vấn đề -> Giải pháp, Review chân thật, Phân xưởng) kèm chỉ dẫn Giọng đọc & Nhịp thoại livestream",
+    "Thêm Kho / Nhập Mẫu Kịch Bản (AffiliateTemplateModal): Cho phép user dán văn bản kịch bản riêng có biến động ({tên sản phẩm}, {giá làm tròn}, {X}% tự ẩn nếu không giảm giá) và lưu lâu dài",
+    "Tách riêng luồng Video Phụ B-Roll (TVC/Unboxing) khỏi Timeline chính để không bị gộp nhầm khi xuất MP4; hỗ trợ nút chuyển đổi 1-click và tải riêng từng clip",
+    "Nâng cấp Node Ảnh Mẫu Tham Chiếu (ReferenceImageNode): Tích hợp bộ chọn Trang phục chống trùng lặp (Mặc định, Random đổi màu áo, Công nhân/Phân xưởng, Áo dài Tết) và giữ nguyên độ nét/chiều sâu ảnh mẫu",
+    "Hỗ trợ nối nhiều node Prompt vào cùng 1 cổng prompt-in không bị mất chữ"
   ],
   "downloadLinks": {
     "portableExe": "https://github.com/lachinhan/hosiflow-studio/raw/refs/heads/main/HosiFlow-Studio.exe",
