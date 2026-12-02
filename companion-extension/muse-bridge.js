@@ -287,7 +287,7 @@
         if (mediaType === 'video' && !src) {
           const playBtn = result.el.querySelector('button[aria-label*="play" i], [class*="play" i], [role="button"]');
           if (playBtn) {
-            try { playBtn.click(); } catch {}
+            try { playBtn.click(); } catch { }
           }
         }
 
@@ -324,7 +324,7 @@
               ctx.drawImage(poster, 0, 0);
               endFrame = canvas.toDataURL('image/webp', 0.9);
               console.log('[HosiFlow Bridge] 📸 Trích xuất thành công End Frame poster');
-            } catch {}
+            } catch { }
           }
         }
 
@@ -398,11 +398,26 @@
           } else {
             throw new Error(bgRes?.error || 'Background fetch failed');
           }
-        } else {
+        } else if (url.startsWith('blob:') || url.startsWith('data:') || url.includes('muse.ai')) {
           const fetchOptions = url.startsWith('blob:') || url.startsWith('data:') ? {} : { credentials: 'include' };
           const response = await fetch(url, fetchOptions);
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
           blob = await response.blob();
+        } else {
+          // Ảnh CDN bên ngoài (Shopee, TikTok Shop...): thử fetch trực tiếp, nếu bị CORS thì nhờ background service worker
+          try {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            blob = await response.blob();
+          } catch {
+            const bgRes = await chrome.runtime.sendMessage({ type: 'MUSEFLOW_FETCH_LOCAL_URL', url });
+            if (bgRes?.ok && bgRes?.dataUrl) {
+              const res = await fetch(bgRes.dataUrl);
+              blob = await res.blob();
+            } else {
+              throw new Error(bgRes?.error || 'Background fetch failed');
+            }
+          }
         }
       } catch (err) {
         throw new Error(`Không thể nạp reference image ${index + 1}: ${err.message}`);

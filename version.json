@@ -1,17 +1,13 @@
 {
-  "version": "0.1.5",
+  "version": "0.1.6",
   "name": "HosiFlow Studio",
-  "releaseDate": "2026-11-11",
-  "description": "Bản cập nhật v0.1.5: Trạm sản xuất Video Affiliate chuyên nghiệp cho Shopee và TikTok Shop. Tự động cào link sản phẩm, tải trọn bộ ảnh Full HD, bóc tách giá bán, giá gốc, sao đánh giá và 1-click tự động bung kịch bản 3 phân cảnh dọc 9:16 chuẩn viral TikTok kèm continuity liền mạch.",
+  "releaseDate": "2026-12-02",
+  "description": "Bản cập nhật v0.1.6: Bổ sung Node Ảnh Mẫu Tham Chiếu (ReferenceImageNode) tải ảnh từ máy tính để Muse tạo lại ảnh giống mẫu với 3 chế độ bố cục, đồng thời khắc phục triệt để việc gửi ảnh sản phẩm Shopee/TikTok Shop kèm ảnh nhân vật sang Muse.",
   "changelog": [
-    "Thêm Node Sản Phẩm Affiliate chuyên dụng (ProductAffiliateNode) trên Canvas với giao diện Thương mại điện tử trực quan",
-    "Hỗ trợ bóc tách link sản phẩm Shopee (shopee.vn, s.shopee.vn) và TikTok Shop (tiktok.com, vt.tiktok.com)",
-    "Tự động tải trọn bộ ảnh sản phẩm Full HD CDN, chọn ảnh đại diện Hero làm ảnh tham chiếu (reference)",
-    "Bóc tách chính xác giá khuyến mãi, giá gốc gạch ngang, tỷ lệ giảm giá %, điểm đánh giá sao và số lượng đã bán",
-    "Cho phép tùy chỉnh / sửa giá trực tiếp ngay trên Node trong trường hợp flash sale hoặc voucher biến động",
-    "Tùy chọn 4 phong cách Hook TikTok 3s đầu: Đập hộp & Ngỡ ngàng, Sốc giá & Flash Sale, Giải quyết vấn đề, Review chân thật",
-    "Nút 1-chạm 'Bung Kịch Bản Affiliate Vào Canvas': Tự động sinh 3 phân cảnh dọc 9:16 (Hook -> Demo trải nghiệm -> Báo giá & Kêu gọi bấm giỏ hàng) nối sẵn Continuity và ảnh sản phẩm",
-    "Nâng cấp tiện ích mở rộng HosiFlow Companion lên v1.6.0: Tích hợp công cụ trích xuất dữ liệu DOM Shopee & TikTok Shop không cần API token"
+    "Thêm Node Ảnh Mẫu Tham Chiếu (ReferenceImageNode): Hỗ trợ click chọn file, kéo thả hoặc Ctrl+V dán ảnh từ máy tính lên Canvas",
+    "Tích hợp 3 chế độ tạo lại giống ảnh mẫu: Giống mẫu đổi nhẹ bố cục, Giữ style & chủ thể đổi bố cục mới, Bám sát tối đa ảnh mẫu kèm ô ghi chú chỉnh sửa",
+    "Khắc phục lỗi không gửi ảnh sản phẩm từ ProductAffiliateNode sang Muse khi nối chung với Character Vault",
+    "Nâng cấp HosiFlow Companion lên v1.6.1: Bổ sung cơ chế tải ảnh CDN Shopee/TikTok qua background worker chống lỗi CORS khi đính kèm lên Muse.ai"
   ],
   "downloadLinks": {
     "portableExe": "https://github.com/lachinhan/hosiflow-studio/raw/refs/heads/main/HosiFlow-Studio.exe",

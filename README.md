@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v0.1.5-8b5cf6?style=for-the-badge&logo=rocket" alt="Version v0.1.5" />
-  <img src="https://img.shields.io/badge/Companion-v1.6.0-06b6d4?style=for-the-badge&logo=googlechrome" alt="Companion v1.6.0" />
+  <img src="https://img.shields.io/badge/Version-v0.1.6-8b5cf6?style=for-the-badge&logo=rocket" alt="Version v0.1.6" />
+  <img src="https://img.shields.io/badge/Companion-v1.6.1-06b6d4?style=for-the-badge&logo=googlechrome" alt="Companion v1.6.1" />
   <img src="https://img.shields.io/badge/Zero%20API%20Cost-100%25%20Free-10b981?style=for-the-badge" alt="Zero API Cost" />
   <img src="https://img.shields.io/badge/Engine-Native%20Rust%20%26%20FFmpeg%207.1-f59e0b?style=for-the-badge" alt="Native Engine" />
   <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License" />
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="#-có-gì-mới-trong-bản-v015">Có Gì Mới v0.1.5</a> •
+  <a href="#-có-gì-mới-trong-bản-v016">Có Gì Mới v0.1.6</a> •
   <a href="#-tính-năng-cốt-lõi">Tính Năng Cốt Lõi</a> •
   <a href="#-hướng-dẫn-làm-video-affiliate-shopee--tiktok-shop-3-bước">Video Affiliate</a> •
   <a href="#-hướng-dẫn-làm-mv-ca-nhạc-hoàn-chỉnh">Làm MV Ca Nhạc</a> •
@@ -46,13 +46,25 @@ Khác với các công cụ web rời rạc hay các phần mềm bắt buộc p
 4. **Node Tạo Nhạc Nền BGM Điện Ảnh & Sáng Tác Bài Hát MV với Google Flow Music**.
 5. **Trạm Sản Xuất Video Affiliate Shopee & TikTok Shop** — Tự động cào dữ liệu sản phẩm, bóc tách giá bán và sinh kịch bản review 9:16 chuẩn TikTok.
 6. **Bàn dựng Timeline 2 Rãnh (Track Video & Track BGM Nhạc) với Native FFmpeg tốc độ cao**.
-7. **HosiFlow Companion Extension (v1.6.0)** — Cầu nối vệ tinh đa nền tảng điều khiển song song **Muse.ai**, **Google Flow Music** và bóc tách dữ liệu E-Commerce.
+7. **HosiFlow Companion Extension (v1.6.1)** — Cầu nối vệ tinh đa nền tảng điều khiển song song **Muse.ai**, **Google Flow Music** và bóc tách dữ liệu E-Commerce.
 
 ### 💡 Điểm Đột Phá: Cơ Chế "Zero API Cost" — Tiết Kiệm Tối Đa Chi Phí
 * **Hoàn Toàn Không Cần API Key:** Không bắt buộc bạn phải đăng ký tài khoản lập trình viên, không cần thẻ tín dụng quốc tế, không lo mua token API hàng tháng đắt đỏ.
 * **Tận Dụng Phiên Đăng Nhập Sẵn Có:** Tự động điều khiển và thực thi trực tiếp trên phiên làm việc Muse.ai và FlowMusic.app sẵn có của bạn trên trình duyệt Chrome thông qua tiện ích mở rộng HosiFlow Companion.
 * **Sáng Tạo Không Giới Hạn:** Tận dụng triệt để tài nguyên có sẵn để viết kịch bản, tạo ảnh khung đầu, sinh video, tạo nhạc nền và dựng phim liên tục.
 * **Bảo Mật Cục Bộ 100%:** Toàn bộ kịch bản, ảnh nhân vật, video và file âm thanh được xử lý và lưu trữ ngay trên ổ cứng máy tính của bạn qua cổng kết nối nội bộ `127.0.0.1:4826`, không qua bất kỳ máy chủ trung gian nào.
+
+---
+
+## 🚀 Có Gì Mới Trong Bản v0.1.6?
+
+* 🖼️ **Node Ảnh Mẫu Tham Chiếu Mới (`ReferenceImageNode`):**
+  * Nút **`Ảnh Mẫu`** trên thanh công cụ cho phép tải trực tiếp ảnh mẫu từ máy tính (Click chọn file, Kéo thả hoặc `Ctrl+V`).
+  * Hỗ trợ **3 chế độ tạo lại giống ảnh mẫu** trên Muse: *Giống mẫu đổi nhẹ bố cục*, *Giữ style & chủ thể đổi bố cục mới*, và *Bám sát tối đa ảnh mẫu* kèm ô ghi chú chỉnh sửa nhanh.
+* 🛍️ **Khắc phục triệt để việc gửi ảnh Sản Phẩm Affiliate sang Muse:**
+  * Nối dây `PRODUCT-IMG` từ Node Sản Phẩm cùng với Nhân Vật (`Character Vault`) vào cùng 1 node Ảnh/Video giờ đây sẽ gửi đầy đủ cả ảnh nhân vật lẫn ảnh sản phẩm Hero.
+* 🌐 **HosiFlow Companion v1.6.1:**
+  * Bổ sung cơ chế fallback tải ảnh CDN Shopee/TikTok qua background worker chống lỗi CORS khi đính kèm lên Muse.ai.
 
 ---
 
@@ -255,6 +267,11 @@ Bạn có thể tải trực tiếp ngay trên trang GitHub này:
 ---
 
 ## 📋 Lịch Sử Phiên Bản (Changelog)
+
+### v0.1.6 (02/12/2026)
+* **Node Ảnh Mẫu Tham Chiếu (`ReferenceImageNode`):** Cho phép tải ảnh mẫu từ máy tính (chọn file, kéo thả, `Ctrl+V`) để yêu cầu Muse tạo lại ảnh giống mẫu với 3 chế độ bố cục và ghi chú chỉnh sửa.
+* **Fix gửi ảnh Sản Phẩm Affiliate sang Muse:** Bổ sung thu thập ảnh Hero từ `ProductAffiliateNode` khi nối vào `reference-in` cùng `Character Vault`.
+* **HosiFlow Companion v1.6.1:** Chống lỗi CORS khi tải ảnh CDN Shopee/TikTok để đính kèm làm reference trên Muse.ai.
 
 ### v0.1.5 (11/11/2026)
 * **Trạm Sản Xuất Video Affiliate Shopee & TikTok Shop:** Thêm Node Sản Phẩm chuyên dụng (`ProductAffiliateNode`) với giao diện Thương mại điện tử trực quan.
