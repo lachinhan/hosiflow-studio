@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v0.1.7-8b5cf6?style=for-the-badge&logo=rocket" alt="Version v0.1.7" />
+  <img src="https://img.shields.io/badge/Version-v0.1.8-8b5cf6?style=for-the-badge&logo=rocket" alt="Version v0.1.8" />
   <img src="https://img.shields.io/badge/Companion-v1.6.1-06b6d4?style=for-the-badge&logo=googlechrome" alt="Companion v1.6.1" />
   <img src="https://img.shields.io/badge/Zero%20API%20Cost-100%25%20Free-10b981?style=for-the-badge" alt="Zero API Cost" />
   <img src="https://img.shields.io/badge/Engine-Native%20Rust%20%26%20FFmpeg%207.1-f59e0b?style=for-the-badge" alt="Native Engine" />
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="#-có-gì-mới-trong-bản-v017">Có Gì Mới v0.1.7</a> •
+  <a href="#-có-gì-mới-trong-bản-v018">Có Gì Mới v0.1.8</a> •
   <a href="#-tính-năng-cốt-lõi">Tính Năng Cốt Lõi</a> •
   <a href="#-hướng-dẫn-làm-video-affiliate-shopee--tiktok-shop-3-bước">Video Affiliate</a> •
   <a href="#-hướng-dẫn-làm-mv-ca-nhạc-hoàn-chỉnh">Làm MV Ca Nhạc</a> •
@@ -53,6 +53,17 @@ Khác với các công cụ web rời rạc hay các phần mềm bắt buộc p
 * **Tận Dụng Phiên Đăng Nhập Sẵn Có:** Tự động điều khiển và thực thi trực tiếp trên phiên làm việc Muse.ai và FlowMusic.app sẵn có của bạn trên trình duyệt Chrome thông qua tiện ích mở rộng HosiFlow Companion.
 * **Sáng Tạo Không Giới Hạn:** Tận dụng triệt để tài nguyên có sẵn để viết kịch bản, tạo ảnh khung đầu, sinh video, tạo nhạc nền và dựng phim liên tục.
 * **Bảo Mật Cục Bộ 100%:** Toàn bộ kịch bản, ảnh nhân vật, video và file âm thanh được xử lý và lưu trữ ngay trên ổ cứng máy tính của bạn qua cổng kết nối nội bộ `127.0.0.1:4826`, không qua bất kỳ máy chủ trung gian nào.
+
+---
+
+## 🚀 Có Gì Mới Trong Bản v0.1.8?
+
+* 🎞️ **B-Roll Overlay Track Trên Timeline (Xuất Video Trám Không Cần CapCut):**
+  * Bổ sung hàng **`B-Roll Overlay`** ngay trên Timeline Dock với ô chỉnh **`Trám từ (s)` $\rightarrow$ `đến (s)`** (mặc định `12s → 17s`).
+  * Native FFmpeg tự động scale/crop video phụ khớp khung hình chính và đè hình lên đúng khoảng giây chỉ định, **giữ nguyên 100% giọng thoại KOC** ở Video Chính.
+* ✍️ **Chèn Chữ Hook / Tiêu Đề Nổi Bật (`FFmpeg Drawtext`) Tách Biệt Theo Ngữ Cảnh:**
+  * Hỗ trợ font tiếng Việt có dấu sắc nét (viền đỏ chữ trắng chuẩn TikTok), tùy chỉnh thời gian hiện/ẩn (`0s → 8.5s`), vị trí (`Trên / Giữa / Dưới`) và cỡ chữ.
+  * **An toàn cho MV & Phim Ngắn:** Mặc định **TẮT** đối với các dự án không phải Affiliate để giữ nguyên khung hình điện ảnh sạch 100%, chỉ tự gợi ý câu Hook cho kịch bản Affiliate Sốc Giá.
 
 ---
 
@@ -281,6 +292,10 @@ Bạn có thể tải trực tiếp ngay trên trang GitHub này:
 ---
 
 ## 📋 Lịch Sử Phiên Bản (Changelog)
+
+### v0.1.8 (03/12/2026)
+* **B-Roll Overlay Track (F-13):** Dựng và xuất video trám B-Roll đè lên Video Chính (giữ nguyên tiếng KOC) trực tiếp bằng Native FFmpeg, chỉnh mốc giây trám ngay trên Timeline Dock.
+* **Chèn Chữ Hook / Tiêu Đề Thông Minh (F-14):** Vẽ chữ Hook nổi bật chuẩn TikTok (`drawtext` tiếng Việt có dấu) trong cửa sổ Xuất Phim, mặc định tắt cho MV Ca Nhạc & Phim Ngắn.
 
 ### v0.1.7 (02/12/2026)
 * **5 Mẫu Kịch Bản Affiliate Thực Chiến + Kho Tự Nhập:** Tích hợp *Unboxing, Sốc vì rẻ, Vấn đề $\rightarrow$ Giải pháp, Review, Phân xưởng* và hộp thoại dán văn bản kịch bản riêng có biến động thông minh.

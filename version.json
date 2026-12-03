@@ -1,14 +1,13 @@
 {
-  "version": "0.1.7",
+  "version": "0.1.8",
   "name": "HosiFlow Studio",
-  "releaseDate": "2026-12-02",
-  "description": "Bản cập nhật v0.1.7: Hệ thống Kho Mẫu Kịch Bản Affiliate Thực Chiến (5 mẫu chuẩn + tự dán kịch bản), tách luồng Video Chính & Video Phụ B-Roll khỏi Timeline, và nâng cấp Node Ảnh Mẫu chống trùng lặp nền tảng.",
+  "releaseDate": "2026-12-03",
+  "description": "Bản cập nhật v0.1.8: Dựng Video Trám B-Roll Overlay (F-13) và Chèn Chữ Hook Text Thông Minh (F-14) trực tiếp bằng Native FFmpeg — xuất video Affiliate viral hoàn chỉnh không cần CapCut, vẫn giữ nguyên khung hình sạch cho MV và Phim ngắn.",
   "changelog": [
-    "Nạp sẵn 5 mẫu kịch bản Affiliate thực chiến (Unboxing, Sốc vì rẻ, Vấn đề -> Giải pháp, Review chân thật, Phân xưởng) kèm chỉ dẫn Giọng đọc & Nhịp thoại livestream",
-    "Thêm Kho / Nhập Mẫu Kịch Bản (AffiliateTemplateModal): Cho phép user dán văn bản kịch bản riêng có biến động ({tên sản phẩm}, {giá làm tròn}, {X}% tự ẩn nếu không giảm giá) và lưu lâu dài",
-    "Tách riêng luồng Video Phụ B-Roll (TVC/Unboxing) khỏi Timeline chính để không bị gộp nhầm khi xuất MP4; hỗ trợ nút chuyển đổi 1-click và tải riêng từng clip",
-    "Nâng cấp Node Ảnh Mẫu Tham Chiếu (ReferenceImageNode): Tích hợp bộ chọn Trang phục chống trùng lặp (Mặc định, Random đổi màu áo, Công nhân/Phân xưởng, Áo dài Tết) và giữ nguyên độ nét/chiều sâu ảnh mẫu",
-    "Hỗ trợ nối nhiều node Prompt vào cùng 1 cổng prompt-in không bị mất chữ"
+    "Bổ sung Track B-Roll Overlay ngay trên Timeline Dock: Cho phép chỉnh khoảng giây trám đè hình Video Phụ lên Video Chính mà giữ nguyên giọng nói KOC",
+    "Native FFmpeg (ffmpeg_engine.rs) tự động scale/crop và ghép đè B-Roll Overlay vào đúng mốc thời gian đã chọn khi xuất MP4",
+    "Thêm tùy chọn Chèn Chữ Hook / Tiêu Đề Nổi Bật (FFmpeg Drawtext) trong cửa sổ Xuất Phim: hỗ trợ font tiếng Việt có dấu, chỉnh thời gian hiện/ẩn (0s-8.5s), vị trí và cỡ chữ",
+    "Cơ chế tách biệt ngữ cảnh an toàn: Mặc định TẮT Text Overlay đối với dự án MV Ca Nhạc & Phim Ngắn, chỉ tự gợi ý câu Hook cho Affiliate Sốc Giá"
   ],
   "downloadLinks": {
     "portableExe": "https://github.com/lachinhan/hosiflow-studio/raw/refs/heads/main/HosiFlow-Studio.exe",
