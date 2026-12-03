@@ -64,6 +64,8 @@ Khác với các công cụ web rời rạc hay các phần mềm bắt buộc p
 * ✍️ **Chèn Chữ Hook / Tiêu Đề Nổi Bật (`FFmpeg Drawtext`) Tách Biệt Theo Ngữ Cảnh:**
   * Hỗ trợ font tiếng Việt có dấu sắc nét (viền đỏ chữ trắng chuẩn TikTok), tùy chỉnh thời gian hiện/ẩn (`0s → 8.5s`), vị trí (`Trên / Giữa / Dưới`) và cỡ chữ.
   * **An toàn cho MV & Phim Ngắn:** Mặc định **TẮT** đối với các dự án không phải Affiliate để giữ nguyên khung hình điện ảnh sạch 100%, chỉ tự gợi ý câu Hook cho kịch bản Affiliate Sốc Giá.
+* 🎵 **Tải File Nhạc Có Sẵn Từ Máy Tính (`.mp3` / `.wav` / `.m4a`):**
+  * Cho phép chọn trực tiếp file nhạc có sẵn ngay trên Node **`Bài Hát & Nhạc`** hoặc trong cửa sổ **Xuất Phim** — tự đọc độ dài thật của bài hát, phát thử trên Node, nạp vào `BGM Track` và vẫn hỗ trợ **`Phân Cảnh MV Vào Canvas`** từ bài nhạc có sẵn.
 
 ---
 
@@ -296,6 +298,7 @@ Bạn có thể tải trực tiếp ngay trên trang GitHub này:
 ### v0.1.8 (03/12/2026)
 * **B-Roll Overlay Track (F-13):** Dựng và xuất video trám B-Roll đè lên Video Chính (giữ nguyên tiếng KOC) trực tiếp bằng Native FFmpeg, chỉnh mốc giây trám ngay trên Timeline Dock.
 * **Chèn Chữ Hook / Tiêu Đề Thông Minh (F-14):** Vẽ chữ Hook nổi bật chuẩn TikTok (`drawtext` tiếng Việt có dấu) trong cửa sổ Xuất Phim, mặc định tắt cho MV Ca Nhạc & Phim Ngắn.
+* **Tải File Nhạc Có Sẵn Từ Máy Tính:** Hỗ trợ nạp trực tiếp file `.mp3` / `.wav` / `.m4a` vào Node Nhạc và cửa sổ Xuất Phim, tự đọc thời lượng thật và giữ nguyên tính năng phân cảnh MV.
 
 ### v0.1.7 (02/12/2026)
 * **5 Mẫu Kịch Bản Affiliate Thực Chiến + Kho Tự Nhập:** Tích hợp *Unboxing, Sốc vì rẻ, Vấn đề $\rightarrow$ Giải pháp, Review, Phân xưởng* và hộp thoại dán văn bản kịch bản riêng có biến động thông minh.

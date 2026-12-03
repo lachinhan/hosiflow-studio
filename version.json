@@ -7,7 +7,8 @@
     "Bổ sung Track B-Roll Overlay ngay trên Timeline Dock: Cho phép chỉnh khoảng giây trám đè hình Video Phụ lên Video Chính mà giữ nguyên giọng nói KOC",
     "Native FFmpeg (ffmpeg_engine.rs) tự động scale/crop và ghép đè B-Roll Overlay vào đúng mốc thời gian đã chọn khi xuất MP4",
     "Thêm tùy chọn Chèn Chữ Hook / Tiêu Đề Nổi Bật (FFmpeg Drawtext) trong cửa sổ Xuất Phim: hỗ trợ font tiếng Việt có dấu, chỉnh thời gian hiện/ẩn (0s-8.5s), vị trí và cỡ chữ",
-    "Cơ chế tách biệt ngữ cảnh an toàn: Mặc định TẮT Text Overlay đối với dự án MV Ca Nhạc & Phim Ngắn, chỉ tự gợi ý câu Hook cho Affiliate Sốc Giá"
+    "Cơ chế tách biệt ngữ cảnh an toàn: Mặc định TẮT Text Overlay đối với dự án MV Ca Nhạc & Phim Ngắn, chỉ tự gợi ý câu Hook cho Affiliate Sốc Giá",
+    "Hỗ trợ tải trực tiếp file nhạc có sẵn (.mp3/.wav/.m4a) từ máy tính vào Node Nhạc và cửa sổ Xuất Phim, tự đọc thời lượng thật và hỗ trợ phân cảnh MV"
   ],
   "downloadLinks": {
     "portableExe": "https://github.com/lachinhan/hosiflow-studio/raw/refs/heads/main/HosiFlow-Studio.exe",
