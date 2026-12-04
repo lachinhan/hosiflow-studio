@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v0.1.8-8b5cf6?style=for-the-badge&logo=rocket" alt="Version v0.1.8" />
-  <img src="https://img.shields.io/badge/Companion-v1.6.1-06b6d4?style=for-the-badge&logo=googlechrome" alt="Companion v1.6.1" />
+  <img src="https://img.shields.io/badge/Version-v0.1.9-8b5cf6?style=for-the-badge&logo=rocket" alt="Version v0.1.9" />
+  <img src="https://img.shields.io/badge/Companion-v1.6.2-06b6d4?style=for-the-badge&logo=googlechrome" alt="Companion v1.6.2" />
   <img src="https://img.shields.io/badge/Zero%20API%20Cost-100%25%20Free-10b981?style=for-the-badge" alt="Zero API Cost" />
   <img src="https://img.shields.io/badge/Engine-Native%20Rust%20%26%20FFmpeg%207.1-f59e0b?style=for-the-badge" alt="Native Engine" />
   <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License" />
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="#-có-gì-mới-trong-bản-v018">Có Gì Mới v0.1.8</a> •
+  <a href="#-có-gì-mới-trong-bản-v019">Có Gì Mới v0.1.9</a> •
   <a href="#-tính-năng-cốt-lõi">Tính Năng Cốt Lõi</a> •
   <a href="#-hướng-dẫn-làm-video-affiliate-shopee--tiktok-shop-3-bước">Video Affiliate</a> •
   <a href="#-hướng-dẫn-làm-mv-ca-nhạc-hoàn-chỉnh">Làm MV Ca Nhạc</a> •
@@ -46,13 +46,23 @@ Khác với các công cụ web rời rạc hay các phần mềm bắt buộc p
 4. **Node Tạo Nhạc Nền BGM Điện Ảnh & Sáng Tác Bài Hát MV với Google Flow Music**.
 5. **Trạm Sản Xuất Video Affiliate Shopee & TikTok Shop** — Tự động cào dữ liệu sản phẩm, bóc tách giá bán và sinh kịch bản review 9:16 chuẩn TikTok.
 6. **Bàn dựng Timeline 2 Rãnh (Track Video & Track BGM Nhạc) với Native FFmpeg tốc độ cao**.
-7. **HosiFlow Companion Extension (v1.6.1)** — Cầu nối vệ tinh đa nền tảng điều khiển song song **Muse.ai**, **Google Flow Music** và bóc tách dữ liệu E-Commerce.
+7. **HosiFlow Companion Extension (v1.6.2)** — Cầu nối vệ tinh đa nền tảng điều khiển song song **Muse.ai**, **Google Flow Music** và bóc tách dữ liệu E-Commerce.
 
 ### 💡 Điểm Đột Phá: Cơ Chế "Zero API Cost" — Tiết Kiệm Tối Đa Chi Phí
 * **Hoàn Toàn Không Cần API Key:** Không bắt buộc bạn phải đăng ký tài khoản lập trình viên, không cần thẻ tín dụng quốc tế, không lo mua token API hàng tháng đắt đỏ.
 * **Tận Dụng Phiên Đăng Nhập Sẵn Có:** Tự động điều khiển và thực thi trực tiếp trên phiên làm việc Muse.ai và FlowMusic.app sẵn có của bạn trên trình duyệt Chrome thông qua tiện ích mở rộng HosiFlow Companion.
 * **Sáng Tạo Không Giới Hạn:** Tận dụng triệt để tài nguyên có sẵn để viết kịch bản, tạo ảnh khung đầu, sinh video, tạo nhạc nền và dựng phim liên tục.
 * **Bảo Mật Cục Bộ 100%:** Toàn bộ kịch bản, ảnh nhân vật, video và file âm thanh được xử lý và lưu trữ ngay trên ổ cứng máy tính của bạn qua cổng kết nối nội bộ `127.0.0.1:4826`, không qua bất kỳ máy chủ trung gian nào.
+
+---
+
+## 🚀 Có Gì Mới Trong Bản v0.1.9?
+
+* 🛡️ **Bộ Công Cụ Vượt Chặn Quốc Gia 403 Muse.ai (`MuseProxyModal`):**
+  * Nút **Khiên (🛡️)** trên thanh công cụ cho phép dán danh sách Proxy Mỹ/Nhật, tự động **Test Sống & Đo Độ Trễ (`ms`)** để tìm IP không bị Muse chặn `403`.
+  * **Cửa Sổ Chrome Nhỏ Độc Lập Cho Muse:** Mở nhanh 1 cửa sổ Chrome riêng (`--new-window`, có đầy đủ thanh địa chỉ & thanh Extension) để cài VPN miễn phí (*Windscribe, VeePN, Urban VPN...*) mà **vẫn giữ nguyên IP Việt Nam trên Chrome chính** cho Shopee / TikTok Shop.
+* 🌐 **HosiFlow Companion v1.6.2:**
+  * Dùng `optional_permissions` cho quyền `proxy` để tương thích 100% với các tiện ích VPN khác trên Chrome mà không gây xung đột.
 
 ---
 
@@ -294,6 +304,10 @@ Bạn có thể tải trực tiếp ngay trên trang GitHub này:
 ---
 
 ## 📋 Lịch Sử Phiên Bản (Changelog)
+
+### v0.1.9 (04/12/2026)
+* **Bộ Công Cụ Vượt Chặn 403 Muse.ai:** Thêm `MuseProxyModal` (Test Proxy Mỹ/Nhật sống & đo ping) và nút mở cửa sổ Chrome độc lập riêng cho Muse để cài VPN miễn phí mà không đổi IP Chrome chính.
+* **HosiFlow Companion v1.6.2:** Tương thích hoàn toàn với các tiện ích VPN Chrome (Urban VPN, Windscribe, VeePN...) nhờ cơ chế `optional_permissions` cho `proxy`.
 
 ### v0.1.8 (03/12/2026)
 * **B-Roll Overlay Track (F-13):** Dựng và xuất video trám B-Roll đè lên Video Chính (giữ nguyên tiếng KOC) trực tiếp bằng Native FFmpeg, chỉnh mốc giây trám ngay trên Timeline Dock.

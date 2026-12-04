@@ -7,6 +7,59 @@ let isLoopRunning = false;
 const processedJobIds = new Set();
 const activeWatchdogs = new Map();
 const jobDurationMap = new Map();
+let lastAppliedProxyKey = '';
+
+// Định tuyến PAC Script: CHỈ duy nhất *.muse.ai đi qua Proxy, mọi web khác (Shopee, TikTok, FlowMusic, localhost) đi thẳng DIRECT
+async function syncMuseProxyConfig() {
+  if (!chrome.proxy || !chrome.proxy.settings) return;
+  try {
+    const res = await fetch(`${API_BASE}/proxy/config`, {
+      method: 'GET',
+      signal: AbortSignal.timeout(1200),
+    }).catch(() => null);
+    if (!res || !res.ok) return;
+    const cfg = await res.json();
+    const key = cfg.enabled && cfg.host && cfg.port
+      ? `${cfg.proxy_type}:${cfg.host}:${cfg.port}`
+      : 'OFF';
+    if (key === lastAppliedProxyKey) return;
+
+    if (key === 'OFF') {
+      // Chỉ clear nếu trước đó chính HosiFlow đã bật proxy, tránh ghi đè VPN Extension khác (UrbanVPN, Windscribe...)
+      if (lastAppliedProxyKey && lastAppliedProxyKey !== 'OFF') {
+        chrome.proxy.settings.clear({ scope: 'regular' }, () => {
+          console.log('[HosiFlow Companion] 🌐 Đã tắt Proxy riêng cho Muse.ai (Direct Mode)');
+        });
+      }
+      lastAppliedProxyKey = key;
+    } else {
+      lastAppliedProxyKey = key;
+      const pType = (cfg.proxy_type || 'HTTP').toUpperCase();
+      const directive =
+        pType === 'SOCKS5'
+          ? `SOCKS5 ${cfg.host}:${cfg.port}; SOCKS ${cfg.host}:${cfg.port}`
+          : pType === 'SOCKS4'
+            ? `SOCKS4 ${cfg.host}:${cfg.port}`
+            : `PROXY ${cfg.host}:${cfg.port}`;
+
+      const pacData = `function FindProxyForURL(url, host) {
+        if (dnsDomainIs(host, "muse.ai") || shExpMatch(host, "*.muse.ai")) {
+          return "${directive}";
+        }
+        return "DIRECT";
+      }`;
+
+      chrome.proxy.settings.set(
+        { value: { mode: 'pac_script', pacScript: { data: pacData } }, scope: 'regular' },
+        () => {
+          console.log(`[HosiFlow Companion] 🛡️ Đã bật Proxy riêng cho *.muse.ai -> ${directive}`);
+        }
+      );
+    }
+  } catch (err) {
+    console.warn('[HosiFlow Companion] Lỗi đồng bộ Proxy:', err);
+  }
+}
 
 // Đăng ký Alarm định kỳ để Service Worker tự động thức dậy trong MV3
 function setupKeepAliveAlarm() {
@@ -112,7 +165,7 @@ async function handleJobCompleted(data) {
         try {
           res = await fetch(url);
           if (res.ok) break;
-        } catch {}
+        } catch { }
         await new Promise((r) => setTimeout(r, 1000));
       }
       if (!res || !res.ok) throw new Error(`Fetch failed ${res ? res.status : 'network'}`);
@@ -232,6 +285,7 @@ async function syncWithStudio() {
 
     if (pingRes && pingRes.ok) {
       appOnline = true;
+      void syncMuseProxyConfig();
     }
 
     if (!appOnline) {
@@ -411,7 +465,7 @@ async function pollAndExecuteJob(museTabId, flowTabId) {
               await chrome.tabs.update(activeFlowTabId, { url: 'https://www.flowmusic.app/' });
               await new Promise((r) => setTimeout(r, 3000));
             }
-          } catch {}
+          } catch { }
         } else {
           const recheckTab = await findFlowMusicTab();
           if (recheckTab && recheckTab.id) {
@@ -837,7 +891,7 @@ async function scrapeProductViaBrowser(rawUrl) {
     if (createdTabId) {
       try {
         await chrome.tabs.remove(createdTabId);
-      } catch {}
+      } catch { }
     }
   }
 
