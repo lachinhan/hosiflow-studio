@@ -10,7 +10,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Version-v0.2.0-8b5cf6?style=for-the-badge&logo=rocket" alt="Version v0.2.0" />
-  <img src="https://img.shields.io/badge/Companion-v1.6.3-06b6d4?style=for-the-badge&logo=googlechrome" alt="Companion v1.6.3" />
+  <img src="https://img.shields.io/badge/Companion-v1.6.4-06b6d4?style=for-the-badge&logo=googlechrome" alt="Companion v1.6.4" />
   <img src="https://img.shields.io/badge/Zero%20API%20Cost-100%25%20Free-10b981?style=for-the-badge" alt="Zero API Cost" />
   <img src="https://img.shields.io/badge/Engine-Native%20Rust%20%26%20FFmpeg%207.1-f59e0b?style=for-the-badge" alt="Native Engine" />
   <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License" />
@@ -46,7 +46,7 @@ Khác với các công cụ web rời rạc hay các phần mềm bắt buộc p
 4. **Node Tạo Nhạc Nền BGM Điện Ảnh & Sáng Tác Bài Hát MV với Google Flow Music**.
 5. **Trạm Sản Xuất Video Affiliate Shopee & TikTok Shop** — Tự động cào dữ liệu sản phẩm, bóc tách giá bán và sinh kịch bản review 9:16 chuẩn TikTok.
 6. **Bàn dựng Timeline 2 Rãnh (Track Video & Track BGM Nhạc) với Native FFmpeg tốc độ cao**.
-7. **HosiFlow Companion Extension (v1.6.3)** — Cầu nối vệ tinh đa nền tảng điều khiển song song **Muse.ai**, **Google Gemini Web**, **Google Flow Music** và bóc tách dữ liệu E-Commerce.
+7. **HosiFlow Companion Extension (v1.6.4)** — Cầu nối vệ tinh đa nền tảng điều khiển song song **Muse.ai**, **Google Gemini Web**, **ChatGPT Web**, **Google Flow Music** và bóc tách dữ liệu E-Commerce.
 
 ### 💡 Điểm Đột Phá: Cơ Chế "Zero API Cost" — Tiết Kiệm Tối Đa Chi Phí
 * **Hoàn Toàn Không Cần API Key:** Không bắt buộc bạn phải đăng ký tài khoản lập trình viên, không cần thẻ tín dụng quốc tế, không lo mua token API hàng tháng đắt đỏ.
@@ -58,11 +58,12 @@ Khác với các công cụ web rời rạc hay các phần mềm bắt buộc p
 
 ## 🚀 Có Gì Mới Trong Bản v0.2.0?
 
-* ✨ **Tích Hợp Google Gemini Web Engine (`https://gemini.google.com/app`):**
-  * Thêm tùy chọn **Engine: `✨ Gemini Web (Free)`** ngay trên Node Tạo Ảnh (`GenerateImageNode`), cho phép tạo ảnh khung đầu KOC + sản phẩm, nhân vật và remix ảnh mẫu **trực tiếp bằng IP Việt Nam, không cần VPN/Proxy, không lo lỗi 403**.
-  * Tự động đính kèm đầy đủ các ảnh tham chiếu (Ảnh Mẫu, Nhân Vật, Ảnh Sản Phẩm Shopee/TikTok) vào khung chat Gemini và trả ảnh kết quả sắc nét về Canvas.
-* 🌐 **HosiFlow Companion v1.6.3:**
-  * Bổ sung `gemini-adapter.js` và bộ nhận diện đa nền tảng 3 trong 1 (**Muse.ai + Gemini Web + Google Flow Music**).
+* ✨ **Tích Hợp Google Gemini Web & ChatGPT Web Engine (`gemini.google.com/app` & `chatgpt.com`):**
+  * Thêm tùy chọn **Engine: `✨ Gemini Web (Free)`** và **`🤖 ChatGPT Web (Free)`** ngay trên Node Tạo Ảnh (`GenerateImageNode`), giúp bạn có tới **3 bộ máy tạo ảnh** (Muse.ai + Gemini + ChatGPT).
+  * Tạo ảnh khung đầu KOC + sản phẩm, nhân vật và remix ảnh mẫu **trực tiếp bằng IP Việt Nam, không cần VPN/Proxy, không lo lỗi 403**, đặc biệt ChatGPT giữ chữ tiếng Việt và chi tiết sản phẩm cực sắc nét.
+  * Tự động đính kèm đầy đủ các ảnh tham chiếu (Ảnh Mẫu, Nhân Vật, Ảnh Sản Phẩm Shopee/TikTok) vào khung chat Gemini / ChatGPT và trả ảnh kết quả về Canvas.
+* 🌐 **HosiFlow Companion v1.6.4:**
+  * Bổ sung `gemini-adapter.js` & `chatgpt-adapter.js` cùng bộ nhận diện đa nền tảng 4 trong 1 (**Muse.ai + Gemini Web + ChatGPT Web + Google Flow Music**).
 
 ---
 
@@ -316,8 +317,8 @@ Bạn có thể tải trực tiếp ngay trên trang GitHub này:
 ## 📋 Lịch Sử Phiên Bản (Changelog)
 
 ### v0.2.0 (04/12/2026)
-* **Google Gemini Web Engine (`gemini-web`):** Tích hợp `gemini.google.com/app` vào Node Tạo Ảnh, tạo ảnh miễn phí không cần VPN và không bị chặn IP Việt Nam 403.
-* **HosiFlow Companion v1.6.3:** Bổ sung `gemini-adapter.js` tự động đính kèm ảnh tham chiếu, gửi prompt và trích xuất ảnh kết quả từ Gemini Web.
+* **Google Gemini Web & ChatGPT Web Engine (`gemini-web` & `chatgpt-web`):** Tích hợp `gemini.google.com/app` và `chatgpt.com` vào Node Tạo Ảnh, tạo ảnh miễn phí không cần VPN và không bị chặn IP Việt Nam 403.
+* **HosiFlow Companion v1.6.4:** Bổ sung `gemini-adapter.js` và `chatgpt-adapter.js` tự động đính kèm ảnh tham chiếu, gửi prompt và trích xuất ảnh kết quả từ Gemini Web & ChatGPT Web.
 
 ### v0.1.9 (04/12/2026)
 * **Bộ Công Cụ Vượt Chặn 403 Muse.ai:** Thêm `MuseProxyModal` (Test Proxy Mỹ/Nhật sống & đo ping) và nút mở cửa sổ Chrome độc lập riêng cho Muse để cài VPN miễn phí mà không đổi IP Chrome chính.

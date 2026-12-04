@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "HosiFlow Companion",
-  "version": "1.6.3",
+  "version": "1.6.4",
   "description": "Cầu nối tự động giữa HosiFlow Studio và phiên làm việc Muse.ai, FlowMusic & Bóc tách sản phẩm Shopee / TikTok Shop.",
   "action": {
     "default_title": "HosiFlow Companion",
@@ -36,6 +36,8 @@
     "https://www.flowmusic.app/*",
     "https://gemini.google.com/*",
     "https://*.googleusercontent.com/*",
+    "https://chatgpt.com/*",
+    "https://*.oaiusercontent.com/*",
     "https://shopee.vn/*",
     "https://*.shopee.vn/*",
     "https://s.shopee.vn/*",
@@ -88,6 +90,15 @@
       ],
       "js": [
         "gemini-adapter.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "chatgpt-adapter.js"
       ],
       "run_at": "document_idle"
     }

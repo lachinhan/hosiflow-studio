@@ -296,26 +296,28 @@ async function syncWithStudio() {
       return;
     }
 
-    // 2. Kiểm tra tab Muse.ai, Google Flow Music và Google Gemini Web
-    const [museTab, flowTab, geminiTab] = await Promise.all([
+    // 2. Kiểm tra tab Muse.ai, Google Flow Music, Google Gemini Web và ChatGPT Web
+    const [museTab, flowTab, geminiTab, gptTab] = await Promise.all([
       findMuseTab(),
       findFlowMusicTab(),
       findGeminiTab(),
+      findChatGptTab(),
     ]);
 
     hasMuseTab = Boolean(museTab && museTab.id);
     hasFlowTab = Boolean(flowTab && flowTab.id);
     const hasGeminiTab = Boolean(geminiTab && geminiTab.id);
+    const hasGptTab = Boolean(gptTab && gptTab.id);
 
     // 3. Phản ánh trạng thái kết nối đa tab linh hoạt
     if (hasMuseTab && hasFlowTab) {
       chrome.action.setBadgeText({ text: 'ALL' });
       chrome.action.setBadgeBackgroundColor({ color: '#10b981' });
       chrome.action.setTitle({ title: 'HosiFlow Companion: Đã kết nối Muse.ai (Video) và FlowMusic (Audio)' });
-    } else if (hasMuseTab && hasGeminiTab) {
-      chrome.action.setBadgeText({ text: 'M+G' });
+    } else if (hasMuseTab && (hasGeminiTab || hasGptTab)) {
+      chrome.action.setBadgeText({ text: 'MULTI' });
       chrome.action.setBadgeBackgroundColor({ color: '#10b981' });
-      chrome.action.setTitle({ title: 'HosiFlow Companion: Đã kết nối Muse.ai và Gemini Web' });
+      chrome.action.setTitle({ title: 'HosiFlow Companion: Đã kết nối Muse.ai + Gemini / ChatGPT' });
     } else if (hasMuseTab) {
       chrome.action.setBadgeText({ text: 'MUSE' });
       chrome.action.setBadgeBackgroundColor({ color: '#06b6d4' });
@@ -324,14 +326,22 @@ async function syncWithStudio() {
       chrome.action.setBadgeText({ text: 'FLOW' });
       chrome.action.setBadgeBackgroundColor({ color: '#a855f7' });
       chrome.action.setTitle({ title: 'HosiFlow Companion: Đã kết nối Google Flow Music (Sẵn sàng nhạc BGM)' });
+    } else if (hasGeminiTab && hasGptTab) {
+      chrome.action.setBadgeText({ text: 'G+GPT' });
+      chrome.action.setBadgeBackgroundColor({ color: '#10b981' });
+      chrome.action.setTitle({ title: 'HosiFlow Companion: Đã kết nối Gemini Web & ChatGPT Web' });
     } else if (hasGeminiTab) {
       chrome.action.setBadgeText({ text: 'GEM' });
       chrome.action.setBadgeBackgroundColor({ color: '#3b82f6' });
       chrome.action.setTitle({ title: 'HosiFlow Companion: Đã kết nối Gemini Web (Sẵn sàng tạo ảnh không cần VPN)' });
+    } else if (hasGptTab) {
+      chrome.action.setBadgeText({ text: 'GPT' });
+      chrome.action.setBadgeBackgroundColor({ color: '#10b981' });
+      chrome.action.setTitle({ title: 'HosiFlow Companion: Đã kết nối ChatGPT Web (Sẵn sàng tạo ảnh không cần VPN)' });
     } else {
       chrome.action.setBadgeText({ text: 'TAB' });
       chrome.action.setBadgeBackgroundColor({ color: '#f59e0b' });
-      chrome.action.setTitle({ title: 'HosiFlow Companion: Cần mở tab Muse.ai, Gemini hoặc FlowMusic' });
+      chrome.action.setTitle({ title: 'HosiFlow Companion: Cần mở tab Muse.ai, Gemini, ChatGPT hoặc FlowMusic' });
     }
 
     // 4. Báo cáo nhịp tim Đa Nền Tảng (Multi-Provider Heartbeat) về Studio
@@ -342,6 +352,7 @@ async function syncWithStudio() {
         muse_session_ready: hasMuseTab,
         flow_session_ready: hasFlowTab,
         gemini_session_ready: hasGeminiTab,
+        gpt_session_ready: hasGptTab,
         muse_tab_id: museTab?.id || null,
         flow_tab_id: flowTab?.id || null,
       }),
@@ -349,8 +360,8 @@ async function syncWithStudio() {
     }).catch(() => null);
 
     // 5. Nếu có ít nhất một nền tảng sẵn sàng và không bận -> kiểm tra Job
-    if ((hasMuseTab || hasFlowTab || hasGeminiTab) && !isProcessingJob) {
-      await pollAndExecuteJob(museTab?.id, flowTab?.id, geminiTab?.id);
+    if ((hasMuseTab || hasFlowTab || hasGeminiTab || hasGptTab) && !isProcessingJob) {
+      await pollAndExecuteJob(museTab?.id, flowTab?.id, geminiTab?.id, gptTab?.id);
     }
   } catch {
     // Tránh để lỗi mạng làm crash service worker
@@ -385,6 +396,35 @@ async function findFlowMusicTab() {
     return tabs.find((t) => t.url && (t.url.includes('flowmusic.app') || t.url.includes('flowmusic'))) || null;
   } catch {
     return null;
+  }
+}
+
+// Tìm tab ChatGPT Web đang mở trên trình duyệt
+async function findChatGptTab() {
+  try {
+    const tabs = await chrome.tabs.query({});
+    if (!tabs || tabs.length === 0) return null;
+    return tabs.find((t) => t.url && t.url.includes('chatgpt.com')) || null;
+  } catch {
+    return null;
+  }
+}
+
+// Gửi message an toàn tới Content Script trong tab ChatGPT Web
+async function safeSendChatGptMessage(tabId, payload) {
+  try {
+    return await chrome.tabs.sendMessage(tabId, payload);
+  } catch {
+    try {
+      await chrome.scripting.executeScript({
+        target: { tabId },
+        files: ['chatgpt-adapter.js'],
+      });
+      await new Promise((r) => setTimeout(r, 400));
+      return await chrome.tabs.sendMessage(tabId, payload);
+    } catch {
+      return { ok: false, error: 'Không thể kết nối với tab ChatGPT. Vui lòng làm mới lại trang chatgpt.com (F5).' };
+    }
   }
 }
 
@@ -453,8 +493,8 @@ async function safeSendFlowMessage(tabId, payload) {
   }
 }
 
-// Xử lý Job do Desktop App giao (Tự động phân luồng: Audio -> FlowMusic, Gemini Web -> Gemini, Image/Video/Script -> Muse.ai)
-async function pollAndExecuteJob(museTabId, flowTabId, geminiTabId) {
+// Xử lý Job do Desktop App giao (Tự động phân luồng: Audio -> FlowMusic, Gemini Web -> Gemini, ChatGPT Web -> ChatGPT, Image/Video/Script -> Muse.ai)
+async function pollAndExecuteJob(museTabId, flowTabId, geminiTabId, gptTabId) {
   try {
     const res = await fetch(`${API_BASE}/jobs/next`, { signal: AbortSignal.timeout(2000) }).catch(() => null);
     if (!res || !res.ok) return;
@@ -486,6 +526,62 @@ async function pollAndExecuteJob(museTabId, flowTabId, geminiTabId) {
             nodeId: job.node_id,
             ok: false,
             error: `Lỗi bóc tách sản phẩm: ${scrapeErr.message || String(scrapeErr)}`,
+          });
+        }
+        return;
+      }
+
+      // 1.6. TÁC VỤ CHATGPT WEB -> Chuyển sang https://chatgpt.com (Tạo ảnh không cần VPN)
+      if (job.model === 'chatgpt-web' || (job.media_type === 'image' && !museTabId && !geminiTabId && gptTabId)) {
+        let activeGptTabId = gptTabId;
+        if (!activeGptTabId) {
+          const recheckGpt = await findChatGptTab();
+          if (recheckGpt && recheckGpt.id) {
+            activeGptTabId = recheckGpt.id;
+          } else {
+            try {
+              const newTab = await chrome.tabs.create({ url: 'https://chatgpt.com', active: true });
+              activeGptTabId = newTab.id;
+              await new Promise((r) => setTimeout(r, 3500));
+            } catch {
+              await handleJobCompleted({
+                jobId: job.id,
+                nodeId: job.node_id,
+                ok: false,
+                error: 'Không thể tự mở tab ChatGPT. Vui lòng mở https://chatgpt.com trên Chrome.',
+              });
+              return;
+            }
+          }
+        }
+
+        const gptWatchdog = setTimeout(() => {
+          if (activeWatchdogs.has(job.id)) {
+            activeWatchdogs.delete(job.id);
+            isProcessingJob = false;
+            handleJobCompleted({
+              jobId: job.id,
+              nodeId: job.node_id,
+              ok: false,
+              error: 'Quá thời gian chờ phản hồi từ ChatGPT Web (200s).',
+            });
+          }
+        }, 200000);
+        activeWatchdogs.set(job.id, gptWatchdog);
+
+        const gptRes = await safeSendChatGptMessage(activeGptTabId, {
+          type: 'MUSEFLOW_EXECUTE_JOB',
+          job,
+        });
+        if (!gptRes?.started) {
+          clearTimeout(gptWatchdog);
+          activeWatchdogs.delete(job.id);
+          isProcessingJob = false;
+          await handleJobCompleted({
+            jobId: job.id,
+            nodeId: job.node_id,
+            ok: false,
+            error: gptRes?.error || 'Không thể kích hoạt tab ChatGPT Web',
           });
         }
         return;
