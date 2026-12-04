@@ -296,20 +296,26 @@ async function syncWithStudio() {
       return;
     }
 
-    // 2. Kiểm tra tab Muse.ai và tab Google Flow Music
-    const [museTab, flowTab] = await Promise.all([
+    // 2. Kiểm tra tab Muse.ai, Google Flow Music và Google Gemini Web
+    const [museTab, flowTab, geminiTab] = await Promise.all([
       findMuseTab(),
       findFlowMusicTab(),
+      findGeminiTab(),
     ]);
 
     hasMuseTab = Boolean(museTab && museTab.id);
     hasFlowTab = Boolean(flowTab && flowTab.id);
+    const hasGeminiTab = Boolean(geminiTab && geminiTab.id);
 
     // 3. Phản ánh trạng thái kết nối đa tab linh hoạt
     if (hasMuseTab && hasFlowTab) {
       chrome.action.setBadgeText({ text: 'ALL' });
       chrome.action.setBadgeBackgroundColor({ color: '#10b981' });
       chrome.action.setTitle({ title: 'HosiFlow Companion: Đã kết nối Muse.ai (Video) và FlowMusic (Audio)' });
+    } else if (hasMuseTab && hasGeminiTab) {
+      chrome.action.setBadgeText({ text: 'M+G' });
+      chrome.action.setBadgeBackgroundColor({ color: '#10b981' });
+      chrome.action.setTitle({ title: 'HosiFlow Companion: Đã kết nối Muse.ai và Gemini Web' });
     } else if (hasMuseTab) {
       chrome.action.setBadgeText({ text: 'MUSE' });
       chrome.action.setBadgeBackgroundColor({ color: '#06b6d4' });
@@ -318,10 +324,14 @@ async function syncWithStudio() {
       chrome.action.setBadgeText({ text: 'FLOW' });
       chrome.action.setBadgeBackgroundColor({ color: '#a855f7' });
       chrome.action.setTitle({ title: 'HosiFlow Companion: Đã kết nối Google Flow Music (Sẵn sàng nhạc BGM)' });
+    } else if (hasGeminiTab) {
+      chrome.action.setBadgeText({ text: 'GEM' });
+      chrome.action.setBadgeBackgroundColor({ color: '#3b82f6' });
+      chrome.action.setTitle({ title: 'HosiFlow Companion: Đã kết nối Gemini Web (Sẵn sàng tạo ảnh không cần VPN)' });
     } else {
       chrome.action.setBadgeText({ text: 'TAB' });
       chrome.action.setBadgeBackgroundColor({ color: '#f59e0b' });
-      chrome.action.setTitle({ title: 'HosiFlow Companion: Cần mở tab Muse.ai hoặc FlowMusic' });
+      chrome.action.setTitle({ title: 'HosiFlow Companion: Cần mở tab Muse.ai, Gemini hoặc FlowMusic' });
     }
 
     // 4. Báo cáo nhịp tim Đa Nền Tảng (Multi-Provider Heartbeat) về Studio
@@ -331,6 +341,7 @@ async function syncWithStudio() {
       body: JSON.stringify({
         muse_session_ready: hasMuseTab,
         flow_session_ready: hasFlowTab,
+        gemini_session_ready: hasGeminiTab,
         muse_tab_id: museTab?.id || null,
         flow_tab_id: flowTab?.id || null,
       }),
@@ -338,8 +349,8 @@ async function syncWithStudio() {
     }).catch(() => null);
 
     // 5. Nếu có ít nhất một nền tảng sẵn sàng và không bận -> kiểm tra Job
-    if ((hasMuseTab || hasFlowTab) && !isProcessingJob) {
-      await pollAndExecuteJob(museTab?.id, flowTab?.id);
+    if ((hasMuseTab || hasFlowTab || hasGeminiTab) && !isProcessingJob) {
+      await pollAndExecuteJob(museTab?.id, flowTab?.id, geminiTab?.id);
     }
   } catch {
     // Tránh để lỗi mạng làm crash service worker
@@ -374,6 +385,35 @@ async function findFlowMusicTab() {
     return tabs.find((t) => t.url && (t.url.includes('flowmusic.app') || t.url.includes('flowmusic'))) || null;
   } catch {
     return null;
+  }
+}
+
+// Tìm tab Google Gemini Web đang mở trên trình duyệt
+async function findGeminiTab() {
+  try {
+    const tabs = await chrome.tabs.query({});
+    if (!tabs || tabs.length === 0) return null;
+    return tabs.find((t) => t.url && t.url.includes('gemini.google.com')) || null;
+  } catch {
+    return null;
+  }
+}
+
+// Gửi message an toàn tới Content Script trong tab Gemini Web
+async function safeSendGeminiMessage(tabId, payload) {
+  try {
+    return await chrome.tabs.sendMessage(tabId, payload);
+  } catch {
+    try {
+      await chrome.scripting.executeScript({
+        target: { tabId },
+        files: ['gemini-adapter.js'],
+      });
+      await new Promise((r) => setTimeout(r, 400));
+      return await chrome.tabs.sendMessage(tabId, payload);
+    } catch {
+      return { ok: false, error: 'Không thể kết nối với tab Gemini. Vui lòng làm mới lại trang gemini.google.com/app (F5).' };
+    }
   }
 }
 
@@ -413,8 +453,8 @@ async function safeSendFlowMessage(tabId, payload) {
   }
 }
 
-// Xử lý Job do Desktop App giao (Tự động phân luồng: Audio -> FlowMusic, Image/Video/Script -> Muse.ai)
-async function pollAndExecuteJob(museTabId, flowTabId) {
+// Xử lý Job do Desktop App giao (Tự động phân luồng: Audio -> FlowMusic, Gemini Web -> Gemini, Image/Video/Script -> Muse.ai)
+async function pollAndExecuteJob(museTabId, flowTabId, geminiTabId) {
   try {
     const res = await fetch(`${API_BASE}/jobs/next`, { signal: AbortSignal.timeout(2000) }).catch(() => null);
     if (!res || !res.ok) return;
@@ -446,6 +486,62 @@ async function pollAndExecuteJob(museTabId, flowTabId) {
             nodeId: job.node_id,
             ok: false,
             error: `Lỗi bóc tách sản phẩm: ${scrapeErr.message || String(scrapeErr)}`,
+          });
+        }
+        return;
+      }
+
+      // 1.5. TÁC VỤ GEMINI WEB -> Chuyển sang https://gemini.google.com/app (Tạo ảnh không cần VPN)
+      if (job.model === 'gemini-web' || (job.media_type === 'image' && !museTabId && geminiTabId)) {
+        let activeGeminiTabId = geminiTabId;
+        if (!activeGeminiTabId) {
+          const recheckGem = await findGeminiTab();
+          if (recheckGem && recheckGem.id) {
+            activeGeminiTabId = recheckGem.id;
+          } else {
+            try {
+              const newTab = await chrome.tabs.create({ url: 'https://gemini.google.com/app', active: true });
+              activeGeminiTabId = newTab.id;
+              await new Promise((r) => setTimeout(r, 3500));
+            } catch {
+              await handleJobCompleted({
+                jobId: job.id,
+                nodeId: job.node_id,
+                ok: false,
+                error: 'Không thể tự mở tab Gemini. Vui lòng mở https://gemini.google.com/app trên Chrome.',
+              });
+              return;
+            }
+          }
+        }
+
+        const gemWatchdog = setTimeout(() => {
+          if (activeWatchdogs.has(job.id)) {
+            activeWatchdogs.delete(job.id);
+            isProcessingJob = false;
+            handleJobCompleted({
+              jobId: job.id,
+              nodeId: job.node_id,
+              ok: false,
+              error: 'Quá thời gian chờ phản hồi từ Gemini Web (140s).',
+            });
+          }
+        }, 140000);
+        activeWatchdogs.set(job.id, gemWatchdog);
+
+        const gemRes = await safeSendGeminiMessage(activeGeminiTabId, {
+          type: 'MUSEFLOW_EXECUTE_JOB',
+          job,
+        });
+        if (!gemRes?.started) {
+          clearTimeout(gemWatchdog);
+          activeWatchdogs.delete(job.id);
+          isProcessingJob = false;
+          await handleJobCompleted({
+            jobId: job.id,
+            nodeId: job.node_id,
+            ok: false,
+            error: gemRes?.error || 'Không thể kích hoạt tab Gemini Web',
           });
         }
         return;

@@ -1,12 +1,12 @@
 {
-  "version": "0.1.9",
+  "version": "0.2.0",
   "name": "HosiFlow Studio",
   "releaseDate": "2026-12-04",
-  "description": "Bản cập nhật v0.1.9: Giải pháp vượt chặn quốc gia 403 Muse.ai toàn diện — tích hợp công cụ kiểm tra & định tuyến Proxy riêng cho Muse.ai (giữ nguyên IP Việt Nam cho Shopee/TikTok Shop) và nút mở cửa sổ Chrome độc lập cài VPN miễn phí.",
+  "description": "Bản cập nhật lớn v0.2.0: Tích hợp Google Gemini Web Engine (gemini.google.com/app) làm bộ máy tạo ảnh miễn phí không cần VPN/Proxy, song song với Muse.ai và Google Flow Music.",
   "changelog": [
-    "Thêm cửa sổ MuseProxyModal (nút Khiên trên Toolbar): Dán danh sách Proxy Mỹ/Nhật, tự động Test sống & đo độ trễ (ms) kết nối tới Muse.ai",
-    "Mở Cửa Sổ Chrome Nhỏ Cho Muse (--new-window độc lập, đầy đủ thanh Extension): Cho phép cài riêng VPN miễn phí (Urban VPN, Windscribe, VeePN) mà không làm đổi IP Chrome chính",
-    "Nâng cấp HosiFlow Companion lên v1.6.2: Dùng optional_permissions cho proxy để tương thích hoàn toàn với các Extension VPN (không gây xung đột)"
+    "Thêm Google Gemini Web Engine (gemini-web) trên Node Tạo Ảnh (GenerateImageNode): tạo ảnh khung đầu, nhân vật & sản phẩm trực tiếp trên IP Việt Nam, không cần VPN và không lo lỗi 403",
+    "Nâng cấp HosiFlow Companion lên v1.6.3: Thêm gemini-adapter.js tự động đính kèm ảnh tham chiếu (Shopee, TikTok, Nhân vật, Ảnh mẫu), điền prompt và trích xuất ảnh kết quả từ gemini.google.com/app",
+    "Cập nhật Multi-Platform Heartbeat & Toolbar Status Pill hiển thị trạng thái kết nối Gemini Web song song với Muse.ai và FlowMusic"
   ],
   "downloadLinks": {
     "portableExe": "https://github.com/lachinhan/hosiflow-studio/raw/refs/heads/main/HosiFlow-Studio.exe",
