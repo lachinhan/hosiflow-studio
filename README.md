@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v0.2.1-8b5cf6?style=for-the-badge&logo=rocket" alt="Version v0.2.1" />
-  <img src="https://img.shields.io/badge/Companion-v1.6.4-06b6d4?style=for-the-badge&logo=googlechrome" alt="Companion v1.6.4" />
+  <img src="https://img.shields.io/badge/Version-v0.2.2-8b5cf6?style=for-the-badge&logo=rocket" alt="Version v0.2.2" />
+  <img src="https://img.shields.io/badge/Companion-v1.6.8-06b6d4?style=for-the-badge&logo=googlechrome" alt="Companion v1.6.8" />
   <img src="https://img.shields.io/badge/Zero%20API%20Cost-100%25%20Free-10b981?style=for-the-badge" alt="Zero API Cost" />
   <img src="https://img.shields.io/badge/Engine-Native%20Rust%20%26%20FFmpeg%207.1-f59e0b?style=for-the-badge" alt="Native Engine" />
   <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License" />
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="#-có-gì-mới-trong-bản-v021">Có Gì Mới v0.2.1</a> •
+  <a href="#-có-gì-mới-trong-bản-v022">Có Gì Mới v0.2.2</a> •
   <a href="#-tính-năng-cốt-lõi">Tính Năng Cốt Lõi</a> •
   <a href="#-hướng-dẫn-làm-video-affiliate-shopee--tiktok-shop-3-bước">Video Affiliate</a> •
   <a href="#-hướng-dẫn-làm-mv-ca-nhạc-hoàn-chỉnh">Làm MV Ca Nhạc</a> •
@@ -46,13 +46,25 @@ Khác với các công cụ web rời rạc hay các phần mềm bắt buộc p
 4. **Node Tạo Nhạc Nền BGM Điện Ảnh & Sáng Tác Bài Hát MV với Google Flow Music**.
 5. **Trạm Sản Xuất Video Affiliate Shopee & TikTok Shop** — Tự động cào dữ liệu sản phẩm, bóc tách giá bán và sinh kịch bản review 9:16 chuẩn TikTok.
 6. **Bàn dựng Timeline 2 Rãnh (Track Video & Track BGM Nhạc) với Native FFmpeg tốc độ cao**.
-7. **HosiFlow Companion Extension (v1.6.4)** — Cầu nối vệ tinh đa nền tảng điều khiển song song **Muse.ai**, **Google Gemini Web**, **ChatGPT Web**, **Google Flow Music** và bóc tách dữ liệu E-Commerce.
+7. **HosiFlow Companion Extension (v1.6.8)** — Cầu nối vệ tinh đa nền tảng điều khiển song song **Muse.ai**, **Google Gemini Web (Chat & Nhiệm vụ)**, **ChatGPT Web**, **Google Flow Music** và bóc tách dữ liệu E-Commerce.
 
 ### 💡 Điểm Đột Phá: Cơ Chế "Zero API Cost" — Tiết Kiệm Tối Đa Chi Phí
 * **Hoàn Toàn Không Cần API Key:** Không bắt buộc bạn phải đăng ký tài khoản lập trình viên, không cần thẻ tín dụng quốc tế, không lo mua token API hàng tháng đắt đỏ.
 * **Tận Dụng Phiên Đăng Nhập Sẵn Có:** Tự động điều khiển và thực thi trực tiếp trên phiên làm việc Muse.ai và FlowMusic.app sẵn có của bạn trên trình duyệt Chrome thông qua tiện ích mở rộng HosiFlow Companion.
 * **Sáng Tạo Không Giới Hạn:** Tận dụng triệt để tài nguyên có sẵn để viết kịch bản, tạo ảnh khung đầu, sinh video, tạo nhạc nền và dựng phim liên tục.
 * **Bảo Mật Cục Bộ 100%:** Toàn bộ kịch bản, ảnh nhân vật, video và file âm thanh được xử lý và lưu trữ ngay trên ổ cứng máy tính của bạn qua cổng kết nối nội bộ `127.0.0.1:4826`, không qua bất kỳ máy chủ trung gian nào.
+
+---
+
+## 🚀 Có Gì Mới Trong Bản v0.2.2?
+
+* 🤖 **Trạm `Gemini Nhiệm Vụ` Studio (Auto-Edit & Video Bằng AI Trên Đám Mây):**
+  * Thêm nút **`Nhiệm vụ`** ngay trên thanh Toolbar: chọn file video/audio gốc từ máy tính, chọn mẫu Prompt và gửi thẳng sang chế độ **`Nhiệm vụ`** trên `gemini.google.com/app` để máy chủ Google tự chạy xử lý (cắt khoảng lặng, phụ đề, hiệu ứng, hoạt hình người que SVG/Canvas...) rồi trả kết quả về app.
+* 📚 **Kho 10+ Prompt Thực Chiến & `Prompt Custom (Tự Nhập)`:**
+  * Nạp sẵn bộ Prompt chuẩn (Edit toàn diện, Thêm chữ & hiệu ứng, Cao cấp, Hoạt hình Người Que, Kinetic Typography, Giải thích kiến thức, TikTok Shop, Livestream, Mỹ phẩm, Podcast — *tham khảo từ Tuan Vo @ Nghề Công Sở*) kèm ô điền nhanh biến số.
+  * Bổ sung mục **`Prompt Custom (Tự Nhập Theo Ý Muốn)`** có tự động lưu để bạn tùy biến theo mọi kịch bản riêng.
+* 🌐 **HosiFlow Companion v1.6.8:**
+  * Tự động bật chế độ **`Nhiệm vụ`**, đính kèm đa định dạng file (`.mp4`, `.mp3`, `.wav`, `.srt`, ảnh...) qua cổng nội bộ `/api/local-file`, tự động bấm nút gửi trên giao diện Neon và trả video/phản hồi về Studio.
 
 ---
 
