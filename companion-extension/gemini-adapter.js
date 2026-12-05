@@ -163,22 +163,36 @@
     return imgs.map((img) => img.currentSrc || img.src);
   }
 
+  function getGeneratedVideos() {
+    const videos = [...document.querySelectorAll('video')].filter((vid) => {
+      if (!isVisible(vid)) return false;
+      const rect = vid.getBoundingClientRect();
+      if (rect.width < 120 || rect.height < 120) return false;
+      const src = vid.currentSrc || vid.src || vid.querySelector('source')?.src || '';
+      return Boolean(src);
+    });
+    return videos.map((vid) => vid.currentSrc || vid.src || vid.querySelector('source')?.src || '');
+  }
+
   async function executeGeminiJob(job, signal) {
     const composer = findComposer();
     if (!composer) {
       throw new Error('Không tìm thấy khung chat Gemini. Vui lòng mở https://gemini.google.com/app và đăng nhập!');
     }
 
-    const existingImages = new Set(getGeneratedImages());
+    const isVideoJob = job.media_type === 'video';
+    const existingMedia = new Set(isVideoJob ? getGeneratedVideos() : getGeneratedImages());
 
     // 1. Đính kèm ảnh tham chiếu nếu có
     if (Array.isArray(job.reference_images) && job.reference_images.length > 0) {
       await attachReferencesToGemini(job.reference_images, composer, signal);
     }
 
-    // 2. Nhập prompt (đảm bảo Gemini hiểu rõ cần TẠO HÌNH ẢNH nếu media_type === 'image')
+    // 2. Nhập prompt (đảm bảo Gemini hiểu rõ cần TẠO VIDEO hoặc TẠO ẢNH)
     let finalPrompt = (job.prompt || '').trim();
-    if (job.media_type === 'image' && !/generate.*image|create.*image|tạo.*ảnh/i.test(finalPrompt.slice(0, 80))) {
+    if (isVideoJob && !/generate.*video|create.*video|tạo.*video/i.test(finalPrompt.slice(0, 80))) {
+      finalPrompt = `Generate a video: ${finalPrompt}`;
+    } else if (!isVideoJob && job.media_type === 'image' && !/generate.*image|create.*image|tạo.*ảnh/i.test(finalPrompt.slice(0, 80))) {
       finalPrompt = `Generate an image: ${finalPrompt}`;
     }
 
@@ -205,32 +219,36 @@
       );
     }
 
-    // 4. Chờ Gemini sinh ảnh (tối đa 120s)
-    const deadline = Date.now() + 120000;
-    await delay(2500, signal);
+    // 4. Chờ Gemini sinh ảnh / video (Video Veo tối đa 240s, Ảnh tối đa 120s)
+    const timeoutMs = isVideoJob ? 240000 : 120000;
+    const deadline = Date.now() + timeoutMs;
+    await delay(isVideoJob ? 4000 : 2500, signal);
 
-    let foundImageUrl = null;
+    let foundMediaUrl = null;
     while (Date.now() < deadline) {
       if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
-      const currentImages = getGeneratedImages();
-      const newOnes = currentImages.filter((src) => !existingImages.has(src));
+      const currentList = isVideoJob ? getGeneratedVideos() : getGeneratedImages();
+      const newOnes = currentList.filter((src) => !existingMedia.has(src));
       if (newOnes.length > 0 && !isGenerating()) {
-        // Đợi thêm 1s cho ảnh nét hoàn toàn
-        await delay(1000, signal);
-        const latest = getGeneratedImages().filter((src) => !existingImages.has(src));
-        foundImageUrl = latest[latest.length - 1] || newOnes[newOnes.length - 1];
+        await delay(1200, signal);
+        const latest = (isVideoJob ? getGeneratedVideos() : getGeneratedImages()).filter((src) => !existingMedia.has(src));
+        foundMediaUrl = latest[latest.length - 1] || newOnes[newOnes.length - 1];
         break;
       }
-      await delay(1000, signal);
+      await delay(1200, signal);
     }
 
-    if (!foundImageUrl) {
-      throw new Error('Gemini Web chưa trả về hình ảnh trong thời gian chờ. Hãy kiểm tra tab Gemini!');
+    if (!foundMediaUrl) {
+      throw new Error(
+        isVideoJob
+          ? 'Gemini Web chưa trả về video (lưu ý: tạo video trên Gemini yêu cầu tài khoản Google AI Pro/Ultra hoặc thử lại).'
+          : 'Gemini Web chưa trả về hình ảnh trong thời gian chờ. Hãy kiểm tra tab Gemini!'
+      );
     }
 
-    // Chuyển ảnh sang Data URL ngay trong ngữ cảnh trang Gemini (có sẵn cookie Google)
+    // Chuyển ảnh/video sang Data URL ngay trong ngữ cảnh trang Gemini (có sẵn cookie Google)
     try {
-      const resp = await fetch(foundImageUrl);
+      const resp = await fetch(foundMediaUrl);
       if (resp.ok) {
         const blob = await resp.blob();
         const dataUrl = await new Promise((resolve, reject) => {
@@ -239,13 +257,13 @@
           reader.onerror = reject;
           reader.readAsDataURL(blob);
         });
-        if (typeof dataUrl === 'string' && dataUrl.startsWith('data:image/')) {
+        if (typeof dataUrl === 'string' && (dataUrl.startsWith('data:image/') || dataUrl.startsWith('data:video/'))) {
           return dataUrl;
         }
       }
     } catch {}
 
-    return foundImageUrl;
+    return foundMediaUrl;
   }
 
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -258,13 +276,14 @@
       sendResponse({ started: true });
 
       executeGeminiJob(job, signal)
-        .then((imageUrl) => {
+        .then((mediaUrl) => {
           chrome.runtime.sendMessage({
             type: 'MUSEFLOW_JOB_COMPLETED',
             jobId: job.id,
             nodeId: job.node_id,
+            mediaType: job.media_type,
             ok: true,
-            url: imageUrl,
+            url: mediaUrl,
           });
         })
         .catch((err) => {

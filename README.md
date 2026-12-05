@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v0.2.0-8b5cf6?style=for-the-badge&logo=rocket" alt="Version v0.2.0" />
+  <img src="https://img.shields.io/badge/Version-v0.2.1-8b5cf6?style=for-the-badge&logo=rocket" alt="Version v0.2.1" />
   <img src="https://img.shields.io/badge/Companion-v1.6.4-06b6d4?style=for-the-badge&logo=googlechrome" alt="Companion v1.6.4" />
   <img src="https://img.shields.io/badge/Zero%20API%20Cost-100%25%20Free-10b981?style=for-the-badge" alt="Zero API Cost" />
   <img src="https://img.shields.io/badge/Engine-Native%20Rust%20%26%20FFmpeg%207.1-f59e0b?style=for-the-badge" alt="Native Engine" />
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="#-có-gì-mới-trong-bản-v020">Có Gì Mới v0.2.0</a> •
+  <a href="#-có-gì-mới-trong-bản-v021">Có Gì Mới v0.2.1</a> •
   <a href="#-tính-năng-cốt-lõi">Tính Năng Cốt Lõi</a> •
   <a href="#-hướng-dẫn-làm-video-affiliate-shopee--tiktok-shop-3-bước">Video Affiliate</a> •
   <a href="#-hướng-dẫn-làm-mv-ca-nhạc-hoàn-chỉnh">Làm MV Ca Nhạc</a> •
@@ -53,6 +53,15 @@ Khác với các công cụ web rời rạc hay các phần mềm bắt buộc p
 * **Tận Dụng Phiên Đăng Nhập Sẵn Có:** Tự động điều khiển và thực thi trực tiếp trên phiên làm việc Muse.ai và FlowMusic.app sẵn có của bạn trên trình duyệt Chrome thông qua tiện ích mở rộng HosiFlow Companion.
 * **Sáng Tạo Không Giới Hạn:** Tận dụng triệt để tài nguyên có sẵn để viết kịch bản, tạo ảnh khung đầu, sinh video, tạo nhạc nền và dựng phim liên tục.
 * **Bảo Mật Cục Bộ 100%:** Toàn bộ kịch bản, ảnh nhân vật, video và file âm thanh được xử lý và lưu trữ ngay trên ổ cứng máy tính của bạn qua cổng kết nối nội bộ `127.0.0.1:4826`, không qua bất kỳ máy chủ trung gian nào.
+
+---
+
+## 🚀 Có Gì Mới Trong Bản v0.2.1?
+
+* 🛍️ **Truyền & Tải Lên Nhiều Ảnh Sản Phẩm Cùng Lúc (`ProductAffiliateNode`):**
+  * Thêm nút **`Tải nhiều ảnh`** từ máy tính hàng loạt và cho phép **tick chọn nhiều ảnh** trên gallery (hoặc bấm `Chọn hết` / `Chỉ 1 ảnh`) để gửi toàn bộ góc chụp sản phẩm sang Muse / Gemini / ChatGPT.
+* 🎬 **Tạo Video Bằng Gemini Web (Veo) Ngay Trên Node Tạo Video:**
+  * Thêm lựa chọn **Engine: `✨ Gemini`** ngay trên `GenerateVideoNode` bên cạnh `Muse.ai` (dành cho tài khoản Google hỗ trợ tạo video trên `gemini.google.com/app`, không cần VPN).
 
 ---
 
@@ -315,6 +324,10 @@ Bạn có thể tải trực tiếp ngay trên trang GitHub này:
 ---
 
 ## 📋 Lịch Sử Phiên Bản (Changelog)
+
+### v0.2.1 (05/12/2026)
+* **Multi-Image Trên Node Sản Phẩm:** Hỗ trợ tải lên nhiều ảnh sản phẩm từ máy tính và chọn nhiều ảnh cùng lúc để truyền sang AI.
+* **Tạo Video Bằng Gemini Web (Veo):** Bổ sung lựa chọn Engine `✨ Gemini` ngay trên `GenerateVideoNode` và cập nhật `gemini-adapter.js` bắt video MP4 trực tiếp.
 
 ### v0.2.0 (04/12/2026)
 * **Google Gemini Web & ChatGPT Web Engine (`gemini-web` & `chatgpt-web`):** Tích hợp `gemini.google.com/app` và `chatgpt.com` vào Node Tạo Ảnh, tạo ảnh miễn phí không cần VPN và không bị chặn IP Việt Nam 403.

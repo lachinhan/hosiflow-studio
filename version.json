@@ -1,12 +1,12 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "name": "HosiFlow Studio",
-  "releaseDate": "2026-12-04",
-  "description": "Bản cập nhật lớn v0.2.0: Tích hợp Google Gemini Web Engine (gemini.google.com/app) và ChatGPT Web Engine (chatgpt.com) làm bộ máy tạo ảnh miễn phí không cần VPN/Proxy, song song với Muse.ai và Google Flow Music.",
+  "releaseDate": "2026-12-05",
+  "description": "Bản cập nhật v0.2.1: Hỗ trợ tải lên và chọn truyền nhiều ảnh cùng lúc trên Node Sản Phẩm Affiliate, đồng thời bổ sung tùy chọn tạo Video bằng Gemini Web (Veo) ngay trên Node Tạo Video.",
   "changelog": [
-    "Thêm Google Gemini Web (gemini-web) và ChatGPT Web (chatgpt-web) trên Node Tạo Ảnh (GenerateImageNode): tạo ảnh khung đầu, nhân vật & sản phẩm trực tiếp trên IP Việt Nam, không cần VPN và không lo lỗi 403",
-    "Nâng cấp HosiFlow Companion lên v1.6.4: Thêm gemini-adapter.js & chatgpt-adapter.js tự động đính kèm ảnh tham chiếu (Shopee, TikTok, Nhân vật, Ảnh mẫu), điền prompt và trích xuất ảnh kết quả",
-    "Cập nhật Multi-Platform Heartbeat & Toolbar Status Pill hiển thị trạng thái kết nối 4 nền tảng (Muse.ai, Gemini Web, ChatGPT Web và FlowMusic)"
+    "Nâng cấp Node Sản Phẩm Affiliate (ProductAffiliateNode): Cho phép tải hàng loạt nhiều ảnh từ máy tính và tick chọn nhiều ảnh sản phẩm cùng lúc để truyền sang AI",
+    "Thêm tùy chọn Engine '✨ Gemini' (Veo) ngay trên Node Tạo Video (GenerateVideoNode) bên cạnh Muse.ai",
+    "Nâng cấp gemini-adapter.js trong HosiFlow Companion: Hỗ trợ bắt và lưu video MP4 trực tiếp từ phiên Google Gemini Web"
   ],
   "downloadLinks": {
     "portableExe": "https://github.com/lachinhan/hosiflow-studio/raw/refs/heads/main/HosiFlow-Studio.exe",

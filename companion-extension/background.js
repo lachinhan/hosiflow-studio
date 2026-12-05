@@ -165,7 +165,7 @@ async function handleJobCompleted(data) {
   async function persistMedia(url, uploadId) {
     if (!url) return null;
     try {
-      const isVideo = url.startsWith('data:video/') || url.includes('.mp4');
+      const isVideo = url.startsWith('data:video/') || url.includes('.mp4') || data.mediaType === 'video';
       const ext = isVideo ? 'mp4' : 'mp3';
       const mime = isVideo ? 'video/mp4' : 'audio/mpeg';
       const trimParam = (!isVideo && jobDuration > 0) ? `&trim_seconds=${encodeURIComponent(jobDuration)}` : '';
@@ -621,6 +621,7 @@ async function pollAndExecuteJob(museTabId, flowTabId, geminiTabId, gptTabId) {
           }
         }
 
+        const gemTimeout = job.media_type === 'video' ? 250000 : 140000;
         const gemWatchdog = setTimeout(() => {
           if (activeWatchdogs.has(job.id)) {
             activeWatchdogs.delete(job.id);
@@ -629,10 +630,10 @@ async function pollAndExecuteJob(museTabId, flowTabId, geminiTabId, gptTabId) {
               jobId: job.id,
               nodeId: job.node_id,
               ok: false,
-              error: 'Quá thời gian chờ phản hồi từ Gemini Web (140s).',
+              error: `Quá thời gian chờ phản hồi từ Gemini Web (${gemTimeout / 1000}s).`,
             });
           }
-        }, 140000);
+        }, gemTimeout);
         activeWatchdogs.set(job.id, gemWatchdog);
 
         const gemRes = await safeSendGeminiMessage(activeGeminiTabId, {
