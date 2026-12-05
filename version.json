@@ -1,12 +1,12 @@
 {
-  "version": "0.2.1",
+  "version": "0.2.2",
   "name": "HosiFlow Studio",
   "releaseDate": "2026-12-05",
-  "description": "Bản cập nhật v0.2.1: Hỗ trợ tải lên và chọn truyền nhiều ảnh cùng lúc trên Node Sản Phẩm Affiliate, đồng thời bổ sung tùy chọn tạo Video bằng Gemini Web (Veo) ngay trên Node Tạo Video.",
+  "description": "Bản cập nhật v0.2.2: Ra mắt tính năng Gemini Nhiệm Vụ (Auto-Edit Video, Người Que, Kinetic, TikTok Shop) với Kho 10+ Prompt Thực Chiến & Prompt Custom, tự động gửi file + prompt sang Gemini Web qua HosiFlow Companion v1.6.8.",
   "changelog": [
-    "Nâng cấp Node Sản Phẩm Affiliate (ProductAffiliateNode): Cho phép tải hàng loạt nhiều ảnh từ máy tính và tick chọn nhiều ảnh sản phẩm cùng lúc để truyền sang AI",
-    "Thêm tùy chọn Engine '✨ Gemini' (Veo) ngay trên Node Tạo Video (GenerateVideoNode) bên cạnh Muse.ai",
-    "Nâng cấp gemini-adapter.js trong HosiFlow Companion: Hỗ trợ bắt và lưu video MP4 trực tiếp từ phiên Google Gemini Web"
+    "Thêm nút 'Nhiệm vụ' trên Toolbar mở Gemini Nhiệm Vụ Studio (đính kèm video/audio cục bộ và gửi Prompt tự động sang chế độ Nhiệm vụ trên Gemini Web)",
+    "Tích hợp Kho Prompt Edit Video Thực Chiến (Edit toàn diện, Người Que, Kinetic, TikTok Shop, Livestream, Mỹ phẩm, Podcast) kèm mục Prompt Custom tự nhập theo ý muốn",
+    "Nâng cấp HosiFlow Companion Extension lên v1.6.8: tự chọn chế độ Nhiệm vụ, đính kèm file qua /api/local-file, tự động bấm Gửi và nhận kết quả video trả về Studio"
   ],
   "downloadLinks": {
     "portableExe": "https://github.com/lachinhan/hosiflow-studio/raw/refs/heads/main/HosiFlow-Studio.exe",

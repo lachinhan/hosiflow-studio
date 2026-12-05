@@ -597,8 +597,13 @@ async function pollAndExecuteJob(museTabId, flowTabId, geminiTabId, gptTabId) {
         return;
       }
 
-      // 1.5. TÁC VỤ GEMINI WEB -> Chuyển sang https://gemini.google.com/app (Tạo ảnh không cần VPN)
-      if (job.model === 'gemini-web' || (job.media_type === 'image' && !museTabId && geminiTabId)) {
+      // 1.5. TÁC VỤ GEMINI WEB -> Chuyển sang https://gemini.google.com/app (Tạo ảnh hoặc Gemini Nhiệm vụ)
+      if (
+        job.model === 'gemini-web' ||
+        job.model === 'gemini-task' ||
+        job.task_mode === 'gemini-task' ||
+        (job.media_type === 'image' && !museTabId && geminiTabId)
+      ) {
         let activeGeminiTabId = geminiTabId;
         if (!activeGeminiTabId) {
           const recheckGem = await findGeminiTab();
@@ -621,7 +626,8 @@ async function pollAndExecuteJob(museTabId, flowTabId, geminiTabId, gptTabId) {
           }
         }
 
-        const gemTimeout = job.media_type === 'video' ? 250000 : 140000;
+        const isGeminiTask = job.model === 'gemini-task' || job.task_mode === 'gemini-task';
+        const gemTimeout = isGeminiTask ? 600000 : job.media_type === 'video' ? 250000 : 140000;
         const gemWatchdog = setTimeout(() => {
           if (activeWatchdogs.has(job.id)) {
             activeWatchdogs.delete(job.id);

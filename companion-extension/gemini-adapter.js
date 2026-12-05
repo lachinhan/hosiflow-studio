@@ -37,6 +37,8 @@
       'div[role="textbox"][contenteditable="true"]',
       'div[contenteditable="true"][aria-label]',
       'textarea[placeholder]',
+      'textarea',
+      'div[contenteditable="true"]',
     ];
     for (const sel of selectors) {
       const found = [...document.querySelectorAll(sel)].find(isVisible);
@@ -45,14 +47,74 @@
     return null;
   }
 
-  function findSendButton() {
-    const candidates = [...document.querySelectorAll('button, [role="button"]')].filter(isVisible);
-    return (
-      candidates.find((b) => {
-        const label = `${b.getAttribute('aria-label') || ''} ${b.getAttribute('mattooltip') || ''} ${b.className || ''}`;
-        return /send|gửi|submit/i.test(label) && !b.disabled;
-      }) || null
+  function setComposerText(composer, text) {
+    composer.focus();
+    if (composer.tagName === 'TEXTAREA' || composer.tagName === 'INPUT') {
+      const proto = composer.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      const setter = Object.getOwnPropertyDescriptor(proto, 'value')?.set;
+      if (setter) setter.call(composer, text);
+      else composer.value = text;
+      composer.dispatchEvent(new Event('input', { bubbles: true }));
+      composer.dispatchEvent(new Event('change', { bubbles: true }));
+      return;
+    }
+    try {
+      document.execCommand('selectAll', false, null);
+      const inserted = document.execCommand('insertText', false, text);
+      if (inserted && (composer.innerText || composer.textContent || '').trim().length > 0) {
+        return;
+      }
+    } catch {}
+    composer.textContent = text;
+    composer.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: text }));
+  }
+
+  function findSendButton(composer) {
+    const candidates = [...document.querySelectorAll('button, [role="button"]')].filter(
+      (b) => isVisible(b) && !b.disabled && b.getAttribute('aria-disabled') !== 'true'
     );
+
+    const isExcluded = (b) => {
+      const lbl = `${b.getAttribute('aria-label') || ''} ${b.getAttribute('mattooltip') || ''} ${b.innerText || ''}`;
+      return /mic|micro|voice|thoại|neon|thêm|add|upload|\+|mở rộng|expand|thu gọn|collapse|cuộc trò chuyện|nhiệm vụ/i.test(lbl);
+    };
+
+    const byLabel = candidates.find((b) => {
+      if (isExcluded(b)) return false;
+      const iconTxt = b.querySelector('mat-icon, [class*="icon" i]')?.textContent || '';
+      const label = `${b.getAttribute('aria-label') || ''} ${b.getAttribute('mattooltip') || ''} ${b.getAttribute('data-tooltip') || ''} ${b.className || ''} ${iconTxt}`;
+      return /send|gửi|submit|giao nhiệm vụ|thực hiện|run|arrow_upward/i.test(label);
+    });
+    if (byLabel) return byLabel;
+
+    // Fallback cho giao diện Gemini Nhiệm vụ (Neon): nút tròn mũi tên tím ở góc DƯỚI BÊN PHẢI nhất
+    const box = composer?.closest('form, [class*="input" i], [class*="composer" i], [class*="box" i]') || composer?.parentElement?.parentElement?.parentElement;
+    const scope = box || document;
+    const boxBtns = [...scope.querySelectorAll('button, [role="button"]')].filter((b) => {
+      if (!isVisible(b) || b.disabled || b.getAttribute('aria-disabled') === 'true' || isExcluded(b)) return false;
+      const r = b.getBoundingClientRect();
+      return r.width >= 28 && r.width <= 68 && r.height >= 28 && r.height <= 68;
+    });
+    if (boxBtns.length > 0) {
+      // Ưu tiên hàng dưới cùng (bottom lớn nhất) và bên phải nhất (right lớn nhất)
+      boxBtns.sort((a, b) => {
+        const ra = a.getBoundingClientRect();
+        const rb = b.getBoundingClientRect();
+        if (Math.abs(rb.bottom - ra.bottom) > 16) return rb.bottom - ra.bottom;
+        return rb.right - ra.right;
+      });
+      return boxBtns[0];
+    }
+    return null;
+  }
+
+  function triggerRealClick(el) {
+    if (!el) return;
+    try { el.focus(); } catch {}
+    ['pointerdown', 'mousedown', 'mouseup', 'click'].forEach((evt) => {
+      el.dispatchEvent(new MouseEvent(evt, { bubbles: true, cancelable: true, view: window }));
+    });
+    try { el.click(); } catch {}
   }
 
   function isGenerating() {
@@ -63,29 +125,90 @@
     });
   }
 
-  async function urlToFile(url, index) {
+  async function urlToFile(item, index) {
+    const rawUrl = typeof item === 'string' ? item : item?.url;
+    const customName = typeof item === 'object' && item?.name ? item.name : null;
+    const customMime = typeof item === 'object' && item?.mime ? item.mime : null;
+
     let blob;
-    if (url.startsWith('blob:') || url.startsWith('data:')) {
-      const res = await fetch(url);
+    if (rawUrl.startsWith('blob:') || rawUrl.startsWith('data:')) {
+      const res = await fetch(rawUrl);
       blob = await res.blob();
     } else {
       try {
-        const res = await fetch(url);
+        const res = await fetch(rawUrl);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         blob = await res.blob();
       } catch {
-        const bgRes = await chrome.runtime.sendMessage({ type: 'MUSEFLOW_FETCH_LOCAL_URL', url });
+        const bgRes = await chrome.runtime.sendMessage({ type: 'MUSEFLOW_FETCH_LOCAL_URL', url: rawUrl });
         if (bgRes?.ok && bgRes?.dataUrl) {
           const res = await fetch(bgRes.dataUrl);
           blob = await res.blob();
         } else {
-          throw new Error(bgRes?.error || 'Không thể tải ảnh tham chiếu cho Gemini');
+          throw new Error(bgRes?.error || 'Không thể tải tệp đính kèm cho Gemini');
         }
       }
     }
-    const mime = blob.type && blob.type.startsWith('image/') ? blob.type : 'image/png';
-    const ext = (mime.split('/')[1] || 'png').replace('jpeg', 'jpg').replace(/[^a-z0-9]/gi, '') || 'png';
-    return new File([blob], `hosiflow-ref-${index + 1}.${ext}`, { type: mime });
+
+    const finalMime = customMime || blob.type || 'application/octet-stream';
+    const guessedExt = (finalMime.split('/')[1] || 'bin').replace('jpeg', 'jpg').replace('mpeg', 'mp3').replace(/[^a-z0-9]/gi, '') || 'bin';
+    const finalName = customName || `hosiflow-file-${index + 1}.${guessedExt}`;
+    return new File([blob], finalName, { type: finalMime });
+  }
+
+  async function ensureGeminiTaskMode(signal) {
+    const candidates = [...document.querySelectorAll('button, [role="button"], [role="tab"]')].filter(isVisible);
+    const taskBtn = candidates.find((el) => {
+      const txt = (el.innerText || el.textContent || '').trim();
+      const lbl = (el.getAttribute('aria-label') || '').trim();
+      return /^nhiệm vụ$/i.test(txt) || /^tasks?$/i.test(txt) || /nhiệm vụ|task mode/i.test(lbl);
+    });
+    if (taskBtn) {
+      const pressed = taskBtn.getAttribute('aria-pressed') === 'true' || taskBtn.getAttribute('aria-selected') === 'true';
+      if (!pressed) {
+        taskBtn.click();
+        await delay(600, signal);
+      }
+    }
+  }
+
+  async function attachFilesViaInput(files, signal) {
+    let fileInput = [...document.querySelectorAll('input[type="file"]')].find((inp) => !inp.disabled);
+    if (!fileInput) {
+      const addBtn = [...document.querySelectorAll('button, [role="button"]')].filter(isVisible).find((b) => {
+        const lbl = `${b.getAttribute('aria-label') || ''} ${b.getAttribute('mattooltip') || ''} ${b.innerText || ''}`;
+        return /upload|add file|tải tệp|thêm tệp|tải lên|\+/i.test(lbl);
+      });
+      if (addBtn) {
+        addBtn.click();
+        await delay(450, signal);
+        fileInput = [...document.querySelectorAll('input[type="file"]')].find((inp) => !inp.disabled);
+        // Nếu bấm "+" mở ra menu (chọn "Tải tệp lên"), thử click mục menu đó
+        if (!fileInput) {
+          const menuItem = [...document.querySelectorAll('[role="menuitem"], button, li')].filter(isVisible).find((m) =>
+            /upload|tải tệp|từ máy tính|computer|file/i.test(`${m.innerText || ''} ${m.getAttribute('aria-label') || ''}`)
+          );
+          if (menuItem) {
+            menuItem.click();
+            await delay(450, signal);
+            fileInput = [...document.querySelectorAll('input[type="file"]')].find((inp) => !inp.disabled);
+          }
+        }
+      }
+    }
+
+    if (fileInput) {
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'files')?.set;
+      const transfer = new DataTransfer();
+      files.forEach((f) => transfer.items.add(f));
+      if (files.length > 1) fileInput.multiple = true;
+      if (setter) setter.call(fileInput, transfer.files);
+      fileInput.dispatchEvent(new Event('input', { bubbles: true }));
+      fileInput.dispatchEvent(new Event('change', { bubbles: true }));
+      await delay(1400, signal);
+      return true;
+    }
+    return false;
   }
 
   async function attachReferencesToGemini(references, composer, signal) {
@@ -174,7 +297,114 @@
     return videos.map((vid) => vid.currentSrc || vid.src || vid.querySelector('source')?.src || '');
   }
 
+  function getDownloadableVideoLinks() {
+    const links = [...document.querySelectorAll('a[href]')].filter(isVisible);
+    return links
+      .filter((a) => {
+        const href = a.getAttribute('href') || '';
+        const txt = `${a.innerText || ''} ${a.getAttribute('download') || ''} ${a.getAttribute('aria-label') || ''}`;
+        return /\.mp4(\?|$)/i.test(href) || (/download|tải xuống/i.test(txt) && (href.startsWith('blob:') || href.includes('googleusercontent.com')));
+      })
+      .map((a) => a.href);
+  }
+
+  function getLastAssistantText() {
+    const blocks = [...document.querySelectorAll('model-response, message-content, [class*="model-response" i], [class*="markdown" i]')].filter(isVisible);
+    if (blocks.length === 0) return '';
+    return (blocks[blocks.length - 1].innerText || '').trim();
+  }
+
+  async function executeGeminiTaskJob(job, signal) {
+    await ensureGeminiTaskMode(signal);
+    const composer = findComposer();
+    if (!composer) {
+      throw new Error('Không tìm thấy ô "Mô tả tác vụ" trên Gemini. Vui lòng mở https://gemini.google.com/app!');
+    }
+
+    const existingVideos = new Set(getGeneratedVideos());
+    const existingLinks = new Set(getDownloadableVideoLinks());
+    const prevText = getLastAssistantText();
+
+    // 1. Đính kèm các file (.mp4, .mp3, .srt, ảnh...) nếu có
+    const filesToAttach = Array.isArray(job.attach_files) && job.attach_files.length > 0
+      ? job.attach_files
+      : Array.isArray(job.reference_images) ? job.reference_images : [];
+
+    if (filesToAttach.length > 0) {
+      const files = await Promise.all(filesToAttach.map((item, i) => urlToFile(item, i)));
+      const attached = await attachFilesViaInput(files, signal);
+      if (!attached) {
+        await attachReferencesToGemini(filesToAttach, composer, signal);
+      }
+    }
+
+    // 2. Nhập nguyên văn Prompt Edit Skill vào ô Mô tả tác vụ
+    const finalPrompt = (job.prompt || '').trim();
+    setComposerText(composer, finalPrompt);
+
+    await delay(500, signal);
+
+    // 3. Bấm Gửi (ưu tiên nút mũi tên dưới-phải nhất, kiểm tra lại nếu chưa gửi thì Enter)
+    let sendBtn = null;
+    for (let i = 0; i < 4; i++) {
+      sendBtn = findSendButton(composer);
+      if (sendBtn) break;
+      await delay(300, signal);
+    }
+    console.log('[HosiFlow Gemini Adapter] SendBtn:', sendBtn ? sendBtn.outerHTML.slice(0, 140) : 'NOT FOUND');
+    if (sendBtn) {
+      triggerRealClick(sendBtn);
+      await delay(600, signal);
+    }
+    const stillHasText = ((composer.value || composer.innerText || composer.textContent || '').trim().length > 20);
+    if (stillHasText && !isGenerating()) {
+      composer.focus();
+      ['keydown', 'keypress', 'keyup'].forEach((type) => {
+        composer.dispatchEvent(
+          new KeyboardEvent(type, { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true })
+        );
+      });
+    }
+
+    // 4. Chờ Gemini Nhiệm vụ xử lý (tối đa ~9.5 phút)
+    const deadline = Date.now() + 570000;
+    await delay(4000, signal);
+
+    while (Date.now() < deadline) {
+      if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+
+      const newVideos = getGeneratedVideos().filter((u) => !existingVideos.has(u));
+      const newLinks = getDownloadableVideoLinks().filter((u) => !existingLinks.has(u));
+      const generatingNow = isGenerating();
+
+      if ((newVideos.length > 0 || newLinks.length > 0) && !generatingNow) {
+        await delay(1500, signal);
+        const targetUrl = newVideos[newVideos.length - 1] || newLinks[newLinks.length - 1];
+        return { url: targetUrl, script_text: getLastAssistantText() };
+      }
+
+      const currentText = getLastAssistantText();
+      if (!generatingNow && currentText && currentText !== prevText && currentText.length > 40) {
+        // Đợi thêm 3s xem video có render xong ngay sau text không
+        await delay(3000, signal);
+        if (!isGenerating()) {
+          const lateVid = getGeneratedVideos().filter((u) => !existingVideos.has(u));
+          const lateLink = getDownloadableVideoLinks().filter((u) => !existingLinks.has(u));
+          const url = lateVid[lateVid.length - 1] || lateLink[lateLink.length - 1] || null;
+          return { url, script_text: getLastAssistantText() };
+        }
+      }
+
+      await delay(1500, signal);
+    }
+
+    throw new Error('Gemini Nhiệm vụ xử lý quá thời gian chờ. Bạn hãy kiểm tra trực tiếp trên tab Gemini!');
+  }
+
   async function executeGeminiJob(job, signal) {
+    if (job.task_mode === 'gemini-task' || job.model === 'gemini-task') {
+      return executeGeminiTaskJob(job, signal);
+    }
     const composer = findComposer();
     if (!composer) {
       throw new Error('Không tìm thấy khung chat Gemini. Vui lòng mở https://gemini.google.com/app và đăng nhập!');
@@ -196,23 +426,14 @@
       finalPrompt = `Generate an image: ${finalPrompt}`;
     }
 
-    composer.focus();
-    if (composer.tagName === 'TEXTAREA') {
-      const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set;
-      if (setter) setter.call(composer, finalPrompt);
-      else composer.value = finalPrompt;
-      composer.dispatchEvent(new Event('input', { bubbles: true }));
-    } else {
-      composer.textContent = finalPrompt;
-      composer.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: finalPrompt }));
-    }
+    setComposerText(composer, finalPrompt);
 
     await delay(400, signal);
 
     // 3. Gửi lệnh
-    const sendBtn = findSendButton();
+    const sendBtn = findSendButton(composer);
     if (sendBtn) {
-      sendBtn.click();
+      triggerRealClick(sendBtn);
     } else {
       composer.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true })
@@ -276,7 +497,9 @@
       sendResponse({ started: true });
 
       executeGeminiJob(job, signal)
-        .then((mediaUrl) => {
+        .then((res) => {
+          const mediaUrl = typeof res === 'string' ? res : res?.url || null;
+          const scriptText = typeof res === 'object' ? res?.script_text || null : null;
           chrome.runtime.sendMessage({
             type: 'MUSEFLOW_JOB_COMPLETED',
             jobId: job.id,
@@ -284,6 +507,7 @@
             mediaType: job.media_type,
             ok: true,
             url: mediaUrl,
+            script_text: scriptText,
           });
         })
         .catch((err) => {
